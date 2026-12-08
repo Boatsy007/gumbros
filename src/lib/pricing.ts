@@ -21,7 +21,7 @@ export function quote(choice: BookingChoice): Quote | null {
       detail: `${formatPrice(oneOff.pricePerCubicMetre)} per ${oneOff.unit}`,
       amount: choice.quantity * oneOff.pricePerCubicMetre,
       cadence: "once",
-      deliveryNote: "Delivery cost confirmed with your booking.",
+      deliveryNote: "Free delivery for Gum Club members. Otherwise delivery is confirmed with your booking.",
     };
   }
   const plan = weeklyPlans.find((p) => p.id === choice.planId);
@@ -39,5 +39,7 @@ export function quote(choice: BookingChoice): Quote | null {
 export function choiceFromSelect(select: string | undefined): BookingChoice {
   if (select && weeklyPlans.some((p) => p.id === select)) return { kind: "weekly", planId: select };
   if (select === "weekly") return { kind: "weekly", planId: weeklyPlans[1]?.id ?? "" };
-  return { kind: "one-off", quantity: oneOff.quantities[0] };
+  if (select === oneOff.id) return { kind: "one-off", quantity: oneOff.quantities[0] };
+  // Weekly is the default; customers can switch to a one-off load.
+  return { kind: "weekly", planId: weeklyPlans[1]?.id ?? "" };
 }

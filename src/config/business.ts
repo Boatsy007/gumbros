@@ -53,10 +53,10 @@ export const oneOff = {
 /** Gum Club membership. */
 export const gumClub = {
   name: "The Gum Club",
-  /** No public membership price is displayed. Weekly delivery is free for members. */
+  /** No public membership price is displayed. Delivery is free for members, weekly and one-off. */
   deliveryFee: 0,
   benefits: [
-    "Free weekly delivery within eligible service areas.",
+    "Free delivery on weekly plans and one-off loads, within eligible service areas.",
     "Entry into our monthly draw, every month of winter, subject to the promotional terms.",
   ],
   includedInWeeklyPlans: true,

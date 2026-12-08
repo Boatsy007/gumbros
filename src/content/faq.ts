@@ -24,7 +24,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What is included in Gum Club membership?",
-    a: `${gumClub.name} gets you free weekly delivery within eligible service areas, plus entry into our monthly draw every month of winter, subject to the promotional terms. Membership is already included in every weekly plan. Full membership and draw terms will be published before launch.`,
+    a: `${gumClub.name} gets you free delivery on weekly plans and one-off loads within eligible service areas, plus entry into our monthly draw every month of winter, subject to the promotional terms. Membership is already included in every weekly plan. Full membership and draw terms will be published before launch.`,
   },
   {
     q: "Where do you deliver?",

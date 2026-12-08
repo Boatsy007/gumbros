@@ -7,7 +7,7 @@ const gumbros = {
   base: business.baseTown,
   smallestRedGumDelivery: `1 ${oneOff.unit}`,
   redGumPrice: `${formatPrice(oneOff.pricePerCubicMetre)} per ${oneOff.unit}, including GST`,
-  delivery: `Free weekly delivery for Gum Club members. One-off delivery confirmed when you book.`,
+  delivery: "Free for Gum Club members, weekly and one-off. Otherwise confirmed when you book.",
   weeklyPlans: `Yes: ${Math.min(...weeklyPlans.map((p) => p.kgPerWeek))}–${Math.max(...weeklyPlans.map((p) => p.kgPerWeek))} kg a week, from ${formatPrice(lowestWeeklyPrice)}`,
   onlineOrdering: "Yes, book online and see your price first",
   areas: `${approvedAreas.length} Central Gippsland towns`,

@@ -101,7 +101,7 @@ export function BookingFlow({ initial, initialSuburb = "", enabled }: { initial:
           <fieldset>
             <legend className="sr-only">Order type</legend>
             <div className="grid grid-cols-2 gap-2 rounded-full bg-sand p-1">
-              {(["one-off", "weekly"] as const).map((k) => (
+              {(["weekly", "one-off"] as const).map((k) => (
                 <label
                   key={k}
                   className={`flex min-h-11 cursor-pointer items-center justify-center rounded-full text-[0.9375rem] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ember ${
