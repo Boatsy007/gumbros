@@ -21,46 +21,46 @@ import { comparisonArticles } from "./blog-compare";
 
 const guides: Article[] = [
   {
-    slug: "what-is-a-loose-cubic-metre",
-    title: "What is a loose cubic metre of firewood?",
+    slug: "why-we-sell-firewood-by-weight",
+    title: "Why we sell firewood by the kilo, not the cubic metre",
     description:
-      "Firewood is often sold by the loose cubic metre. Here's what that actually means, how it differs from a stacked cubic metre, and what to check before you buy.",
+      "Firewood is usually sold by the loose or stacked cubic metre, which makes prices hard to compare. Here's why Gippsland Firewood sells red gum by weight instead.",
     published: "2026-12-08",
     readMinutes: 3,
     intro: [
-      "If you've shopped around for firewood, you've probably seen prices per \"cubic metre\" and wondered why they're so hard to compare. The answer usually comes down to one word: loose.",
+      "Shop around for firewood and you'll see prices per \"cubic metre\", per \"load\", per \"trailer\" or per \"bag\". They're hard to compare because a cubic metre of firewood isn't a fixed amount of wood. That's why we sell our red gum by weight.",
     ],
     sections: [
       {
-        heading: "Loose vs stacked",
+        heading: "Loose vs stacked cubic metres",
         body: [
           "A cubic metre is a volume: one metre long, one metre wide and one metre high. Firewood can fill that space in two very different ways.",
           [
-            "Loose (or thrown) cubic metre: the split wood is tipped or thrown into the space as it falls, leaving plenty of air gaps between pieces.",
-            "Stacked cubic metre: the wood is neatly stacked, so the pieces sit closer together and there's less air.",
+            "Loose (or thrown) cubic metre: split wood tipped into the space as it falls, with plenty of air gaps between pieces.",
+            "Stacked cubic metre: wood neatly stacked, so the pieces sit closer together and there's less air.",
           ],
-          "Because loose wood has more air gaps, a loose cubic metre holds less timber than a stacked cubic metre. Neither is wrong. They're just different measures, and you need to know which one you're paying for.",
+          "Because of those air gaps, a loose cubic metre holds noticeably less timber than a stacked one. And how a load is tipped, split and measured can change how much wood you actually get.",
         ],
       },
       {
-        heading: "Why it matters when comparing prices",
+        heading: "Why weight is clearer",
         body: [
-          "A low price per cubic metre isn't necessarily a better deal if it's a different measure. When you compare suppliers, check:",
+          "A kilogram is a kilogram. When you buy by weight, you know exactly how much wood you're paying for, and you can compare one week to the next.",
+          "Our [weekly plans](/#plans) deliver a set weight of premium seasoned red gum every week, from {{lightKg}} kg to {{maxKg}} kg, starting at {{lowestWeekly}} a week including GST:",
+          "{{planList}}",
+        ],
+      },
+      {
+        heading: "What to check when comparing firewood",
+        body: [
           [
-            "Is the price per loose or stacked cubic metre?",
-            "Which species of wood is it? Dense hardwoods like red gum burn very differently to lighter timbers.",
+            "Is it priced by weight, loose cubic metre or stacked cubic metre?",
+            "Which species is it? Dense hardwoods like red gum burn very differently to lighter timbers.",
             "Is it seasoned (dried) or green?",
-            "Is delivery included, and what does it cost?",
+            "Is delivery included?",
             "Are prices shown including GST?",
           ],
-        ],
-      },
-      {
-        heading: "How we sell firewood",
-        body: [
-          "Our one-off red gum is priced at {{oneOffPrice}} per loose cubic metre, in Australian dollars and including GST. We say \"loose\" because that's how it's measured, and we'd rather be upfront than have you guess.",
-          "Our [weekly plans](/#plans) work differently: they're sold by weight (from {{lightKg}} kg to {{maxKg}} kg a week), with scheduled delivery and Gum Club membership included in the weekly price.",
-          "Ready to order? [Book a delivery](/book) in a couple of minutes.",
+          "Ready to sort your winter? [Book a weekly plan](/book) in a couple of minutes.",
         ],
       },
     ],
@@ -99,8 +99,8 @@ const guides: Article[] = [
         body: [
           "Our weekly plans give you a set amount of red gum every week, so you can choose the size that matches how you use your fire:",
           "{{planList}}",
-          "Every weekly plan includes scheduled delivery and Gum Club membership. If you'd rather stock up in one go, one-off red gum is {{oneOffPrice}} per loose cubic metre.",
-          "Not sure about measures? Here's [what a loose cubic metre actually means](/blog/what-is-a-loose-cubic-metre).",
+          "Every weekly plan includes free weekly delivery and Gum Club membership. Start with the plan that sounds closest, and move up or down once you know how quickly you burn through it.",
+          "Wondering why we sell by weight? Here's [why we sell firewood by the kilo](/blog/why-we-sell-firewood-by-weight).",
         ],
       },
     ],
@@ -152,44 +152,49 @@ const guides: Article[] = [
     ],
   },
   {
-    slug: "weekly-firewood-plan-vs-one-off",
-    title: "Weekly firewood plan or one-off load: which is right for you?",
+    slug: "firewood-subscription-vs-bulk-load",
+    title: "Firewood subscription or one big load? Why we deliver weekly",
     description:
-      "Should you buy firewood in one big load or on a weekly plan? We compare the two options so you can pick what suits your home, space and budget.",
+      "Buying a big load of firewood before winter means storage, stacking and guesswork. Here's how a weekly red gum subscription compares, and who it suits.",
     published: "2026-12-08",
     readMinutes: 4,
     intro: [
-      "At Gippsland Firewood you can buy red gum two ways: a one-off load whenever you need it, or a weekly plan that delivers on a regular schedule. Both get you the same premium seasoned red gum. The right choice depends on your space, your budget and how much you like thinking about firewood.",
+      "The traditional way to buy firewood is one big load before winter. It works, but it comes with a woodpile, a weekend of stacking and a guess about how much you'll need. We built Gippsland Firewood around a different idea: a set amount of red gum, delivered every week.",
     ],
     sections: [
       {
-        heading: "One-off loads",
+        heading: "The trouble with one big load",
         body: [
-          "One-off red gum is {{oneOffPrice}} per loose cubic metre. It suits you if:",
           [
-            "you've got shed or yard space to store a decent amount",
-            "you like to stock up before winter and be done with it",
-            "you only use your fire occasionally",
+            "You need the space: a shed, a covered bay or a corner of the yard big enough for a winter's worth of wood.",
+            "You pay for it all up front, before you've lit a single fire.",
+            "You have to guess how much you'll burn. Guess low and you're reordering mid-winter; guess high and you're storing wood until next year.",
+            "A big pile is harder to keep dry, and damp wood burns poorly.",
           ],
         ],
       },
       {
-        heading: "Weekly plans",
+        heading: "How a weekly subscription works",
         body: [
-          "Weekly plans start from {{lowestWeekly}} a week and include scheduled delivery and Gum Club membership. They suit you if:",
-          [
-            "you're short on storage space and want a smaller, tidier woodpile",
-            "you'd rather spread the cost across the season than pay for a big load up front",
-            "you don't want to keep checking the woodpile and reordering",
-            "you want Gum Club perks, including entry into our monthly winter draw, subject to the draw terms",
-          ],
+          "Choose a plan by weight and we deliver that much premium seasoned red gum every week. Plans start at {{lowestWeekly}} a week, and every plan includes free weekly delivery and Gum Club membership.",
           "{{planList}}",
+        ],
+      },
+      {
+        heading: "Who it suits",
+        body: [
+          [
+            "Homes with limited storage, including units, townhouses and smaller blocks.",
+            "Anyone who'd rather spread the cost across the season.",
+            "People who don't want to think about firewood at all.",
+            "Families who want Gum Club perks, including members-only deals and entry into our monthly winter draw, subject to the [draw terms](/legal/giveaway-terms).",
+          ],
         ],
       },
       {
         heading: "The bottom line",
         body: [
-          "If you've got room and like to stock up, go one-off. If you'd rather never think about firewood again, go weekly. Either way, [booking takes a couple of minutes](/book), and you'll see your price before you confirm.",
+          "A weekly subscription means you only ever store a week's worth of wood, you never run out, and you know exactly what it costs each week. [Booking takes a couple of minutes](/book), and you'll see your price before you confirm.",
         ],
       },
     ],

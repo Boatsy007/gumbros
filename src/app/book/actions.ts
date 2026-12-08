@@ -16,15 +16,9 @@ export async function submitBooking(formData: FormData): Promise<BookingResult> 
   if (looksLikeBot(formData)) return { ok: true, reference: newReference() };
   if (await rateLimited("booking")) return { ok: false, error: "Too many booking requests. Please try again a bit later." };
 
-  const kind = clean(formData.get("kind"));
-  const choice: BookingChoice | null =
-    kind === "one-off"
-      ? { kind, quantity: Number(clean(formData.get("quantity"))) }
-      : kind === "weekly"
-        ? { kind, planId: clean(formData.get("planId")) }
-        : null;
-  const q = choice && quote(choice);
-  if (!q) return { ok: false, error: "Please choose your firewood." };
+  const choice: BookingChoice = { planId: clean(formData.get("planId")) };
+  const q = quote(choice);
+  if (!q) return { ok: false, error: "Please choose a weekly plan." };
 
   const area = findBookableSuburb(clean(formData.get("suburb"), 80));
   if (!area) return { ok: false, error: "Please choose your suburb from our delivery areas." };
@@ -43,7 +37,7 @@ export async function submitBooking(formData: FormData): Promise<BookingResult> 
   }
 
   const reference = newReference();
-  const price = `${formatPrice(q.amount)}${q.cadence === "week" ? " per week" : ""} (AUD incl. GST)`;
+  const price = `${formatPrice(q.amount)} per week (AUD incl. GST)`;
   const rows: [string, string][] = [
     ["Reference", reference],
     ["Order", `${q.title}: ${q.detail}`],

@@ -1,5 +1,5 @@
 import { plainText } from "./Prose";
-import { approvedAreas, business, oneOff, weeklyPlans } from "@/config/business";
+import { approvedAreas, business, weeklyPlans } from "@/config/business";
 import { siteUrl } from "@/config/site";
 import { faqs } from "@/content/faq";
 
@@ -42,7 +42,6 @@ export function StructuredData() {
         "@type": "OfferCatalog",
         name: "Red gum firewood",
         itemListElement: [
-          offer(oneOff.name, oneOff.pricePerCubicMetre, oneOff.unit),
           ...weeklyPlans.map((p) => offer(`${p.name} weekly plan (${p.kgPerWeek} kg per week)`, p.weeklyPrice, "week")),
         ],
       },

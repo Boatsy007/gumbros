@@ -5,6 +5,7 @@
  * Change values here only — never hardcode prices or coverage in components.
  *
  * All prices are Australian dollars (AUD), GST inclusive.
+ * Gippsland Firewood sells weekly red gum subscriptions only (no one-off loads).
  */
 
 export const business = {
@@ -39,26 +40,15 @@ export const business = {
 
 export const currency = { code: "AUD", gstInclusive: true } as const;
 
-/** One-off delivery pricing. */
-export const oneOff = {
-  id: "one-off",
-  name: "One-off delivery",
-  pricePerCubicMetre: 257,
-  unit: "loose cubic metre",
-  summary: "Order premium red gum whenever you need it.",
-  /** Loose cubic metres a customer can book online in one order. Adjust to match what a truck can carry. */
-  quantities: [1, 2, 3, 4, 5],
-} as const;
-
 /** Gum Club membership. */
 export const gumClub = {
   name: "The Gum Club",
-  /** Free to join. Delivery is free for members, weekly and one-off. */
+  /** Free to join. Weekly delivery is free on every plan. */
   freeToJoin: true,
   deliveryFee: 0,
   benefits: [
     "Members-only deals and discounts, sent to you first.",
-    "Free delivery on weekly plans and one-off loads, within eligible service areas.",
+    "Free weekly delivery on every plan, within eligible service areas.",
     "Entry into our monthly draw, every month of winter, subject to the promotional terms.",
   ],
   includedInWeeklyPlans: true,

@@ -13,8 +13,8 @@ export function Compare() {
         <SectionHeading
           id="compare-heading"
           eyebrow="How we compare"
-          title="Same wood. Way less mucking around."
-          intro="Red gum by the metre or by the week, with every price published. Here's how we stack up against another local supplier, using the prices they publish."
+          title="Same red gum. No giant woodpile."
+          intro="Weekly red gum with free delivery, instead of one big truckload. Here's how we compare with another local supplier, using the details they publish."
         />
         <div className="reveal mt-10">
           <ComparisonTable compact />

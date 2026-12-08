@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
 import { ProseBlock, RichText, fill } from "@/components/Prose";
-import { business, formatPrice, gumClub, oneOff, serviceAreas, weeklyPlans } from "@/config/business";
+import { business, formatPrice, gumClub, serviceAreas, weeklyPlans } from "@/config/business";
 import { routes, siteUrl } from "@/config/site";
 import { townBySlug, towns } from "@/content/towns";
 
@@ -47,7 +47,6 @@ export default async function TownPage({ params }: Props) {
           provider: { "@type": "LocalBusiness", name: business.name, url: siteUrl },
           areaServed: { "@type": "Place", name: `${t.suburb} VIC ${area?.postcode ?? ""}`.trim() },
           offers: [
-            { "@type": "Offer", name: "One-off red gum", price: oneOff.pricePerCubicMetre, priceCurrency: "AUD", description: `Per ${oneOff.unit}, including GST` },
             ...weeklyPlans.map((p) => ({ "@type": "Offer", name: `${p.name} weekly plan`, price: p.weeklyPrice, priceCurrency: "AUD", description: `${p.kgPerWeek} kg per week, including GST` })),
           ],
         }}
@@ -75,21 +74,15 @@ export default async function TownPage({ params }: Props) {
         <section aria-labelledby="prices" className="section-y bg-cream">
           <div className="container-x">
             <h2 id="prices" className="text-3xl font-extrabold tracking-tight sm:text-4xl">What we offer in {t.suburb}</h2>
-            <p className="mt-3 max-w-2xl text-lg text-stone">Same premium seasoned red gum and the same prices across our whole delivery area. All prices AUD, including GST.</p>
-            <div className="mt-10 grid gap-5 lg:grid-cols-3">
-              <div className="rounded-2xl bg-white p-7">
-                <p className="eyebrow text-stone">One-off load</p>
-                <p className="mt-4 text-5xl font-extrabold tracking-tight tabular-nums">{formatPrice(oneOff.pricePerCubicMetre)}</p>
-                <p className="mt-1 text-stone">per {oneOff.unit}</p>
-                <p className="mt-5 text-ink">{oneOff.summary} Book 1 to {Math.max(...oneOff.quantities)} cubic metres at a time.</p>
-              </div>
-              <div className="rounded-2xl bg-charcoal p-7 text-cream lg:col-span-2">
+            <p className="mt-3 max-w-2xl text-lg text-stone">Weekly red gum plans, priced by weight, with the same prices across our whole delivery area. All prices AUD, including GST.</p>
+            <div className="mt-10">
+              <div className="rounded-2xl bg-charcoal p-7 text-cream sm:p-10">
                 <p className="eyebrow text-gum-light">Popular in {t.suburb}: {plan.name}</p>
                 <p className="mt-4 text-5xl font-extrabold tracking-tight tabular-nums">
                   {formatPrice(plan.weeklyPrice)}<span className="text-xl font-semibold text-cream/60"> /week</span>
                 </p>
                 <p className="mt-1 text-cream/70">{plan.kgPerWeek} kg of red gum every week. {t.suggestedPlan.why}</p>
-                <ul className="mt-6 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                <ul className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                   {weeklyPlans.map((p) => (
                     <li key={p.id} className="flex justify-between border-b border-cream/12 py-2 tabular-nums">
                       <span>{p.name} <span className="text-cream/55">{p.kgPerWeek} kg</span></span>
@@ -97,7 +90,7 @@ export default async function TownPage({ params }: Props) {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 flex items-center gap-2 text-sm text-cream/70"><Check className="size-4 text-gum-light" aria-hidden /> Every weekly plan includes scheduled delivery and Gum Club membership.</p>
+                <p className="mt-5 flex items-center gap-2 text-sm text-cream/70"><Check className="size-4 text-gum-light" aria-hidden /> Every plan includes free weekly delivery and Gum Club membership.</p>
               </div>
             </div>
           </div>

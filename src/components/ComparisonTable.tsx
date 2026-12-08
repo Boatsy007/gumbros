@@ -1,14 +1,14 @@
-import { business, formatPrice, lowestWeeklyPrice, oneOff, approvedAreas, weeklyPlans } from "@/config/business";
+import { business, formatPrice, lowestWeeklyPrice, approvedAreas, weeklyPlans } from "@/config/business";
 import { competitors, type Competitor } from "@/content/competitors";
 
 const np = "Not published";
 const ours = {
   name: business.name,
   base: business.baseTown,
-  smallestRedGumDelivery: `1 ${oneOff.unit}`,
-  redGumPrice: `${formatPrice(oneOff.pricePerCubicMetre)} per ${oneOff.unit}, including GST`,
-  delivery: "Free for Gum Club members, weekly and one-off. Otherwise confirmed when you book.",
-  weeklyPlans: `Yes: ${Math.min(...weeklyPlans.map((p) => p.kgPerWeek))}–${Math.max(...weeklyPlans.map((p) => p.kgPerWeek))} kg a week, from ${formatPrice(lowestWeeklyPrice)}`,
+  smallestRedGumDelivery: `${Math.min(...weeklyPlans.map((p) => p.kgPerWeek))} kg a week`,
+  redGumPrice: `From ${formatPrice(lowestWeeklyPrice)} a week, including GST`,
+  delivery: "Free, every week.",
+  weeklyPlans: `Weekly subscription: ${Math.min(...weeklyPlans.map((p) => p.kgPerWeek))}–${Math.max(...weeklyPlans.map((p) => p.kgPerWeek))} kg of red gum a week`,
   onlineOrdering: "Yes, book online and see your price first",
   areas: `${approvedAreas.length} Central Gippsland towns`,
 };
@@ -16,10 +16,10 @@ const ours = {
 type Row = { label: string; key: keyof typeof ours & keyof Competitor };
 const rows: Row[] = [
   { label: "Based in", key: "base" },
+  { label: "How you buy", key: "weeklyPlans" },
   { label: "Red gum price", key: "redGumPrice" },
   { label: "Smallest red gum delivery", key: "smallestRedGumDelivery" },
   { label: "Delivery cost", key: "delivery" },
-  { label: "Weekly plans", key: "weeklyPlans" },
   { label: "Online ordering", key: "onlineOrdering" },
 ];
 

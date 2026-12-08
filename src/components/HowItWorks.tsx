@@ -1,6 +1,6 @@
 import { SectionHeading } from "./SectionHeading";
 
-const steps = ["Choose your firewood.", "Enter your delivery address.", "Book your delivery."];
+const steps = ["Choose your weekly plan.", "Enter your delivery address.", "We deliver, every week."];
 
 export function HowItWorks() {
   return (

@@ -13,7 +13,7 @@ const archivo = Archivo({
 
 const title = "Red Gum Firewood Delivery in Gippsland | Gippsland Firewood";
 const description =
-  "Premium seasoned red gum firewood delivered across Traralgon, Morwell, Maffra, Heyfield, Cowwarr and surrounds. One-off loads or weekly firewood plans.";
+  "Premium seasoned red gum firewood delivered across Traralgon, Morwell, Maffra, Heyfield, Cowwarr and surrounds. Weekly firewood plans with free delivery.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

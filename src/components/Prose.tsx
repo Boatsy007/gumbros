@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { formatPrice, gumClub, lowestWeeklyPrice, oneOff, weeklyPlans } from "@/config/business";
+import { formatPrice, gumClub, lowestWeeklyPrice, weeklyPlans } from "@/config/business";
 
 /** Price tokens resolved from central config, so articles never go stale. */
 const tokens: Record<string, string> = {
-  oneOffPrice: formatPrice(oneOff.pricePerCubicMetre),
   lowestWeekly: formatPrice(lowestWeeklyPrice),
-  clubDelivery: gumClub.deliveryFee === 0 ? "free delivery on weekly and one-off orders" : `${formatPrice(gumClub.deliveryFee)} delivery`,
+  clubDelivery: gumClub.deliveryFee === 0 ? "free weekly delivery" : `${formatPrice(gumClub.deliveryFee)} delivery`,
   lightKg: String(Math.min(...weeklyPlans.map((p) => p.kgPerWeek))),
   maxKg: String(Math.max(...weeklyPlans.map((p) => p.kgPerWeek))),
 };
