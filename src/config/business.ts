@@ -71,7 +71,7 @@ export type Plan = {
 /** Subscription plans. Price is per delivery and includes delivery and Gum Club membership. */
 export const weeklyPlans: readonly Plan[] = [
   { id: "light-heat", name: "Light Heat", kg: 75, price: 67, tagline: "Cosy nights and weekend fires.", image: "/images/plans/light-heat.jpg" },
-  { id: "toasty-home", name: "Toasty Home", kg: 150, price: 97, tagline: "The everyday winter warmer.", image: "/images/plans/toasty-home.jpg" },
+  { id: "toasty-home", name: "Toasty Home", kg: 150, price: 107, tagline: "The everyday winter warmer.", image: "/images/plans/toasty-home.jpg" },
   { id: "full-gum", name: "Full Gum", kg: 225, price: 137, tagline: "For homes that live by the fire.", image: "/images/plans/full-gum.jpg" },
   { id: "absolute-unit", name: "Absolute Unit", kg: 300, price: 177, tagline: "For absolute units. You know who you are.", image: "/images/plans/absolute-unit.jpg" },
 ];
