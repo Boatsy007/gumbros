@@ -8,7 +8,6 @@ import { GumClub } from "@/components/GumClub";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
-import { Promo } from "@/components/Promo";
 import { StructuredData } from "@/components/StructuredData";
 import { WeeklyPlans } from "@/components/WeeklyPlans";
 import { MobileBookBar } from "@/components/MobileBookBar";
@@ -24,7 +23,6 @@ export default function HomePage() {
         <FirewoodOptions />
         <WeeklyPlans />
         <GumClub />
-        <Promo />
         <HowItWorks />
         <DeliveryAreas />
         <Compare />

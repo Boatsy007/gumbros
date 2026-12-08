@@ -11,11 +11,6 @@
       "describe": "Supplied hero photo: bearded man in the blue princess dress and tiara, beer in hand, leather recliner beside the wood heater. 16:9, 2560px+ wide ideal.",
       "required": true
     },
-    "promo": {
-      "path": "public/images/light-my-fire.jpg",
-      "describe": "Supplied 'Come on baby, light my fire' promotional image (16:9).",
-      "required": true
-    },
     "firewood": {
       "path": "public/images/firewood-load.jpg",
       "describe": "Real photo of a delivered load of split red gum firewood (e.g. a loose cubic metre tipped on a driveway or in a trailer). Landscape 3:2.",
