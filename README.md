@@ -49,3 +49,8 @@ Set `NEXT_PUBLIC_SITE_URL` to the confirmed production domain for canonical URLs
 Everything in `features` (`src/config/business.ts`) is `false`: ordering, subscriptions, Gum Club sign-up, accounts and payments are **not live**.
 "Order firewood", "Choose plan", "Join the Gum Club" and "Account" lead to holding pages that say so plainly and collect no personal information.
 The phone number `1800 GOT WOOD` stays hidden until `business.phone.enabled` is set to `true`.
+
+## Deployments
+
+- `main` → Vercel **production** (indexing still disabled until `NEXT_PUBLIC_ALLOW_INDEXING=true`).
+- Any other branch → Vercel **preview**.
