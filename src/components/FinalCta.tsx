@@ -9,7 +9,7 @@ export function FinalCta() {
           Cold house? We&rsquo;ve got wood.
         </h2>
         <Link href={orderHref()} className="btn min-h-14 shrink-0 bg-charcoal px-9 text-base text-cream hover:bg-black">
-          Order firewood
+          Book now
         </Link>
       </div>
     </section>

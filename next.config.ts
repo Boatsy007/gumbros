@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920, 2560],
     qualities: [75, 85, 90],
   },
+  async redirects() {
+    return [{ source: "/order", destination: "/book", permanent: false }];
+  },
   async headers() {
     return [
       {

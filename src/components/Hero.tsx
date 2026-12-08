@@ -17,7 +17,7 @@ export function Hero() {
           priority
           quality={90}
           sizes="100vw"
-          className="object-cover object-[68%_center] lg:object-[70%_center]"
+          className="object-cover object-[68%_25%] lg:object-[70%_22%]"
         />
         {/* Contrast scrim behind the headline (desktop) and a soft fade into the text panel (mobile). */}
         <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(25,25,25,0.86)_0%,rgba(25,25,25,0.62)_34%,rgba(25,25,25,0)_62%)] lg:block" />
@@ -34,7 +34,7 @@ export function Hero() {
           </p>
           <div className="hero-in-delay mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
             <Link href={orderHref()} className="btn-primary min-h-14 px-8 text-base">
-              Order firewood
+              Book now
               <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link

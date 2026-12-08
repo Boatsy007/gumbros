@@ -10,6 +10,8 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { Promo } from "@/components/Promo";
 import { StructuredData } from "@/components/StructuredData";
 import { WeeklyPlans } from "@/components/WeeklyPlans";
+import { MobileBookBar } from "@/components/MobileBookBar";
+import { TrustStrip } from "@/components/TrustStrip";
 
 export default function HomePage() {
   return (
@@ -17,6 +19,7 @@ export default function HomePage() {
       <Header />
       <main id="main">
         <Hero />
+        <TrustStrip />
         <FirewoodOptions />
         <WeeklyPlans />
         <GumClub />
@@ -27,6 +30,7 @@ export default function HomePage() {
         <FinalCta />
       </main>
       <Footer />
+      <MobileBookBar />
       <StructuredData />
     </>
   );

@@ -42,6 +42,8 @@ export const oneOff = {
   pricePerCubicMetre: 257,
   unit: "loose cubic metre",
   summary: "Order premium red gum whenever you need it.",
+  /** Loose cubic metres a customer can book online in one order. Adjust to match what a truck can carry. */
+  quantities: [1, 2, 3, 4, 5],
 } as const;
 
 /** Gum Club membership. */

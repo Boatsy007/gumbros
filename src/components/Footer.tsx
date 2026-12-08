@@ -15,7 +15,7 @@ export function Footer() {
   const linkCls = "text-ink transition-colors hover:text-ember";
 
   return (
-    <footer className="bg-white text-[0.9375rem]">
+    <footer className="bg-white pb-20 text-[0.9375rem] lg:pb-0">
       <div className="container-x grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-3">
           <Logo className="h-16 w-32" />

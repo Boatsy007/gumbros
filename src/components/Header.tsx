@@ -31,7 +31,7 @@ export function Header() {
             Account
           </Link>
           <Link href={orderHref()} className="btn-primary min-h-11 px-5 text-sm sm:px-6">
-            Order firewood
+            Book now
           </Link>
           <MobileMenu />
         </div>

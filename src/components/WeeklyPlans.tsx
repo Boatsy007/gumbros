@@ -33,7 +33,7 @@ export function WeeklyPlans() {
             <li key={plan.id} className="reveal">
               <Link
                 href={orderHref(plan.id)}
-                aria-label={`${plan.name}: ${plan.kgPerWeek} kilograms per week, ${formatPrice(plan.weeklyPrice)} per week. Choose this plan.`}
+                aria-label={`${plan.name}: ${plan.kgPerWeek} kilograms per week, ${formatPrice(plan.weeklyPrice)} per week. Book this plan.`}
                 className={`group grid h-full items-center gap-5 rounded-2xl bg-white p-3 pr-5 ${hasPhotos ? "grid-cols-[7.5rem_1fr]" : "grid-cols-1 px-5 py-5"} transition-shadow duration-300 hover:shadow-[0_20px_50px_-24px_rgba(25,25,25,0.35)] sm:grid-cols-1 sm:items-stretch sm:p-4 sm:pr-4`}
               >
                 {hasPhotos && (
@@ -61,7 +61,7 @@ export function WeeklyPlans() {
                   </p>
                   <p className="mt-2 hidden text-[0.9375rem] leading-snug text-stone sm:block">{plan.tagline}</p>
                   <span className="mt-5 hidden min-h-11 w-full items-center justify-center rounded-full bg-charcoal text-[0.9375rem] font-semibold text-cream transition-colors group-hover:bg-ember-action sm:inline-flex">
-                    Choose {plan.name}
+                    Book {plan.name}
                   </span>
                 </div>
               </Link>

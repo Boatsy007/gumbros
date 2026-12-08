@@ -25,7 +25,7 @@ export const nav = [
 ] as const;
 
 export const routes = {
-  order: "/order",
+  book: "/book",
   account: "/account",
   privacy: "/legal/privacy",
   terms: "/legal/terms",
@@ -35,4 +35,4 @@ export const routes = {
 
 /** Builds an order entry-point URL that pre-selects an option. */
 export const orderHref = (selection?: string) =>
-  selection ? `${routes.order}?select=${encodeURIComponent(selection)}` : routes.order;
+  selection ? `${routes.book}?select=${encodeURIComponent(selection)}` : routes.book;
