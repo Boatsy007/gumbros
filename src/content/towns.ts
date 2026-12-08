@@ -114,7 +114,7 @@ export const towns: TownPage[] = [
     },
     tip: {
       heading: "Gum Club perks",
-      body: "Gum Club members get {{clubDelivery}} standard delivery within eligible service areas, plus entry into our monthly draw every month of winter, subject to the draw terms. Every weekly plan includes membership.",
+      body: "Gum Club members get {{clubDelivery}} within eligible service areas, plus entry into our monthly draw every month of winter, subject to the draw terms. Every weekly plan includes membership.",
     },
     suggestedPlan: { planId: "full-gum", why: "Good for homes on bigger blocks where the fire runs a lot of the day." },
     nearby: ["toongabbie", "cowwarr", "traralgon"],

@@ -1,4 +1,4 @@
-import { business, formatPrice, gumClub, lowestWeeklyPrice, oneOff, approvedAreas, weeklyPlans } from "@/config/business";
+import { business, formatPrice, lowestWeeklyPrice, oneOff, approvedAreas, weeklyPlans } from "@/config/business";
 import { competitors, type Competitor } from "@/content/competitors";
 
 const np = "Not published";
@@ -7,7 +7,7 @@ const gumbros = {
   base: business.baseTown,
   smallestRedGumDelivery: `1 ${oneOff.unit}`,
   redGumPrice: `${formatPrice(oneOff.pricePerCubicMetre)} per ${oneOff.unit}, including GST`,
-  delivery: `Confirmed when you book. ${formatPrice(gumClub.deliveryFee)} for Gum Club members.`,
+  delivery: `Free weekly delivery for Gum Club members. One-off delivery confirmed when you book.`,
   weeklyPlans: `Yes: ${Math.min(...weeklyPlans.map((p) => p.kgPerWeek))}–${Math.max(...weeklyPlans.map((p) => p.kgPerWeek))} kg a week, from ${formatPrice(lowestWeeklyPrice)}`,
   onlineOrdering: "Yes, book online and see your price first",
   areas: `${approvedAreas.length} Central Gippsland towns`,

@@ -21,7 +21,7 @@ export function quote(choice: BookingChoice): Quote | null {
       detail: `${formatPrice(oneOff.pricePerCubicMetre)} per ${oneOff.unit}`,
       amount: choice.quantity * oneOff.pricePerCubicMetre,
       cadence: "once",
-      deliveryNote: "Delivery cost confirmed with your booking. Gum Club members pay $5.",
+      deliveryNote: "Delivery cost confirmed with your booking.",
     };
   }
   const plan = weeklyPlans.find((p) => p.id === choice.planId);
@@ -31,7 +31,7 @@ export function quote(choice: BookingChoice): Quote | null {
     detail: `${plan.kgPerWeek} kg of red gum per week`,
     amount: plan.weeklyPrice,
     cadence: "week",
-    deliveryNote: "Scheduled delivery and Gum Club membership included.",
+    deliveryNote: "Free weekly delivery and Gum Club membership included.",
   };
 }
 

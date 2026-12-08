@@ -53,10 +53,10 @@ export const oneOff = {
 /** Gum Club membership. */
 export const gumClub = {
   name: "The Gum Club",
-  /** No public membership price is displayed. */
-  deliveryFee: 5,
+  /** No public membership price is displayed. Weekly delivery is free for members. */
+  deliveryFee: 0,
   benefits: [
-    "$5 standard delivery within eligible service areas.",
+    "Free weekly delivery within eligible service areas.",
     "Entry into our monthly draw, every month of winter, subject to the promotional terms.",
   ],
   includedInWeeklyPlans: true,
@@ -74,7 +74,7 @@ export type WeeklyPlan = {
 
 /** Weekly subscription plans. Prices include Gum Club membership (not charged separately). */
 export const weeklyPlans: readonly WeeklyPlan[] = [
-  { id: "light-heat", name: "Light Heat", kgPerWeek: 75, weeklyPrice: 57, tagline: "Cosy nights and weekend fires.", image: "/images/plans/light-heat.jpg" },
+  { id: "light-heat", name: "Light Heat", kgPerWeek: 75, weeklyPrice: 62, tagline: "Cosy nights and weekend fires.", image: "/images/plans/light-heat.jpg" },
   { id: "toasty-home", name: "Toasty Home", kgPerWeek: 150, weeklyPrice: 97, tagline: "The everyday winter warmer.", image: "/images/plans/toasty-home.jpg" },
   { id: "full-gum", name: "Full Gum", kgPerWeek: 200, weeklyPrice: 127, tagline: "For homes that live by the fire.", image: "/images/plans/full-gum.jpg" },
   { id: "absolute-unit", name: "Absolute Unit", kgPerWeek: 300, weeklyPrice: 187, tagline: "For absolute units. You know who you are.", image: "/images/plans/absolute-unit.jpg" },
@@ -82,7 +82,7 @@ export const weeklyPlans: readonly WeeklyPlan[] = [
 
 export const weeklyPlanInclusions = [
   "Premium red gum firewood",
-  "Scheduled delivery",
+  "Free weekly delivery",
   "Gum Club membership",
   "Entry into the monthly winter draw, subject to the promotional terms",
 ] as const;

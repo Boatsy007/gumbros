@@ -38,7 +38,7 @@ export const comparisonArticles: Article[] = [
         body: [
           "Rosedale doesn't list a regular delivery plan. Gumbros weekly plans deliver a set weight of red gum on a regular schedule:",
           "{{planList}}",
-          "Every weekly plan includes Gum Club membership: {{clubDelivery}} standard delivery and entry into our monthly winter draw, subject to the [draw terms](/legal/giveaway-terms).",
+          "Every weekly plan includes Gum Club membership: {{clubDelivery}} and entry into our monthly winter draw, subject to the [draw terms](/legal/giveaway-terms).",
         ],
       },
       {

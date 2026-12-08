@@ -8,7 +8,7 @@ import { assetExists } from "@/lib/assets";
 
 const perks = [
   { icon: Crown, title: "Gum Club included", body: "Membership comes with every weekly plan." },
-  { icon: Truck, title: "Scheduled delivery", body: "On a regular schedule. No chasing the wood bloke." },
+  { icon: Truck, title: "Free weekly delivery", body: "On a regular schedule. No chasing the wood bloke." },
   { icon: Flame, title: "Premium red gum", body: "Dense Australian hardwood. Long burns, big heat." },
 ];
 
@@ -83,7 +83,7 @@ export function WeeklyPlans() {
         </ul>
 
         <p className="mt-6 text-center text-sm text-stone">
-          Every weekly plan includes premium red gum, scheduled delivery, Gum Club membership and entry into the monthly
+          Every weekly plan includes premium red gum, free weekly delivery, Gum Club membership and entry into the monthly
           winter draw, subject to the promotional terms.
         </p>
         <GstNote className="mt-1 text-center" />
