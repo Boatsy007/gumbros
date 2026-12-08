@@ -26,6 +26,8 @@ export const nav = [
 
 export const routes = {
   book: "/book",
+  blog: "/blog",
+  delivery: "/firewood-delivery",
   account: "/account",
   privacy: "/legal/privacy",
   terms: "/legal/terms",

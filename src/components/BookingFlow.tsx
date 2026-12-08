@@ -55,10 +55,10 @@ function Option({
   );
 }
 
-export function BookingFlow({ initial, enabled }: { initial: BookingChoice; enabled: boolean }) {
+export function BookingFlow({ initial, initialSuburb = "", enabled }: { initial: BookingChoice; initialSuburb?: string; enabled: boolean }) {
   const [choice, setChoice] = useState<BookingChoice>(initial);
-  const [suburb, setSuburb] = useState("");
-  const [checkedSuburb, setCheckedSuburb] = useState("");
+  const [suburb, setSuburb] = useState(initialSuburb);
+  const [checkedSuburb, setCheckedSuburb] = useState(initialSuburb);
   const [startedAt] = useState(() => Date.now());
   const successRef = useRef<HTMLHeadingElement>(null);
   const [result, setResult] = useState<BookingResult | null>(null);

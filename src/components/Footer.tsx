@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { approvedAreas, business } from "@/config/business";
 import { nav, routes } from "@/config/site";
+import { townBySuburb } from "@/content/towns";
 import { Logo } from "./Logo";
 
 const legal = [
@@ -28,6 +29,7 @@ export function Footer() {
             {nav.map((n) => (
               <li key={n.href}><Link href={n.href} className={linkCls}>{n.label}</Link></li>
             ))}
+            <li><Link href={routes.blog} className={linkCls}>Guides</Link></li>
             <li><Link href={routes.account} className={linkCls}>Account</Link></li>
           </ul>
         </nav>
@@ -35,7 +37,10 @@ export function Footer() {
         <div className="lg:col-span-2">
           <h2 className="eyebrow text-stone">Service areas</h2>
           <ul className="mt-5 space-y-3 text-ink">
-            {approvedAreas.map((a) => <li key={a.suburb}>{a.suburb}</li>)}
+            {approvedAreas.map((a) => {
+              const t = townBySuburb(a.suburb);
+              return <li key={a.suburb}>{t ? <Link href={`/firewood-delivery/${t.slug}`} className={linkCls}>{a.suburb}</Link> : a.suburb}</li>;
+            })}
           </ul>
         </div>
 
