@@ -1,14 +1,14 @@
-import { business, formatPrice, lowestWeeklyPrice, approvedAreas, weeklyPlans } from "@/config/business";
+import { business, formatPrice, lowestPrice, approvedAreas, weeklyPlans } from "@/config/business";
 import { competitors, type Competitor } from "@/content/competitors";
 
 const np = "Not published";
 const ours = {
   name: business.name,
   base: business.baseTown,
-  smallestRedGumDelivery: `${Math.min(...weeklyPlans.map((p) => p.kgPerWeek))} kg a week`,
-  redGumPrice: `From ${formatPrice(lowestWeeklyPrice)} a week, including GST`,
-  delivery: "Free, every week.",
-  weeklyPlans: `Weekly subscription: ${Math.min(...weeklyPlans.map((p) => p.kgPerWeek))}–${Math.max(...weeklyPlans.map((p) => p.kgPerWeek))} kg of red gum a week`,
+  smallestRedGumDelivery: `${Math.min(...weeklyPlans.map((p) => p.kg))} kg per delivery`,
+  redGumPrice: `From ${formatPrice(lowestPrice)} a delivery, including GST`,
+  delivery: "Free, every delivery.",
+  weeklyPlans: `Subscription, weekly, fortnightly or monthly: ${Math.min(...weeklyPlans.map((p) => p.kg))}–${Math.max(...weeklyPlans.map((p) => p.kg))} kg of red gum per delivery`,
   onlineOrdering: "Yes, book online and see your price first",
   areas: `${approvedAreas.length} Central Gippsland towns`,
 };

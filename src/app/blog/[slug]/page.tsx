@@ -52,7 +52,7 @@ export default async function ArticlePage({ params }: Props) {
           dateModified: a.updated ?? a.published,
           mainEntityOfPage: `${siteUrl}/blog/${a.slug}`,
           author: { "@type": "Organization", name: business.name, url: siteUrl },
-          publisher: { "@type": "Organization", name: business.name, logo: { "@type": "ImageObject", url: `${siteUrl}/images/logo.png` } },
+          publisher: { "@type": "Organization", name: business.name, logo: { "@type": "ImageObject", url: `${siteUrl}/images/logo-gippsland.png` } },
           image: `${siteUrl}/opengraph-image`,
         }}
       />
@@ -83,7 +83,7 @@ export default async function ArticlePage({ params }: Props) {
             <div className="mt-14 rounded-2xl bg-charcoal p-8 text-cream">
               <p className="text-2xl font-bold tracking-tight">Ready when you are.</p>
               <p className="mt-2 text-cream/70">Premium red gum, delivered across Central Gippsland. See your price before you confirm.</p>
-              <Link href={routes.book} className="btn-primary mt-6">Book now</Link>
+              <Link href={routes.book} className="btn-primary mt-6">Sign up now</Link>
             </div>
             {others.length > 0 && (
               <nav aria-label="More guides" className="mt-14">

@@ -2,7 +2,7 @@
   "$comment": "Image assets. 'required' assets fail Vercel production builds when missing. Optional photos render without an image slot until supplied.",
   "assets": {
     "logo": {
-      "path": "public/images/logo.png",
+      "path": "public/images/logo-gippsland.png",
       "describe": "Supplied Gippsland Firewood logo (flame above two logs, GIPPSLAND / FIREWOOD wordmark). Transparent PNG preferred.",
       "required": true
     },

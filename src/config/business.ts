@@ -5,7 +5,8 @@
  * Change values here only — never hardcode prices or coverage in components.
  *
  * All prices are Australian dollars (AUD), GST inclusive.
- * Gippsland Firewood sells weekly red gum subscriptions only (no one-off loads).
+ * Gippsland Firewood sells red gum subscriptions only (no one-off loads):
+ * a plan sets the amount and price per delivery; the customer picks how often.
  */
 
 export const business = {
@@ -43,7 +44,7 @@ export const currency = { code: "AUD", gstInclusive: true } as const;
 /** Gum Club membership. */
 export const gumClub = {
   name: "The Gum Club",
-  /** Free-to-join mailing list for member deals. Included with every weekly plan. */
+  /** Free-to-join mailing list for member deals. Included with every plan. */
   freeToJoin: true,
   deliveryFee: 0,
   benefits: [
@@ -55,31 +56,60 @@ export const gumClub = {
   joinPath: "/gum-club",
 } as const;
 
-export type WeeklyPlan = {
+export type Plan = {
   id: string;
   name: string;
-  kgPerWeek: number;
-  weeklyPrice: number;
+  /** Kilograms of red gum per delivery (multiples of the 75 kg bag). */
+  kg: number;
+  /** Price per delivery, AUD incl. GST. */
+  price: number;
   tagline: string;
-  /** Real photograph of this plan's weekly quantity (see assets.manifest.json). */
+  /** Real photograph of this plan's quantity (see assets.manifest.json). */
   image: string;
 };
 
-/** Weekly subscription plans. Prices include Gum Club membership (not charged separately). */
-export const weeklyPlans: readonly WeeklyPlan[] = [
-  { id: "light-heat", name: "Light Heat", kgPerWeek: 75, weeklyPrice: 62, tagline: "Cosy nights and weekend fires.", image: "/images/plans/light-heat.jpg" },
-  { id: "toasty-home", name: "Toasty Home", kgPerWeek: 150, weeklyPrice: 97, tagline: "The everyday winter warmer.", image: "/images/plans/toasty-home.jpg" },
-  { id: "full-gum", name: "Full Gum", kgPerWeek: 225, weeklyPrice: 127, tagline: "For homes that live by the fire.", image: "/images/plans/full-gum.jpg" },
-  { id: "absolute-unit", name: "Absolute Unit", kgPerWeek: 300, weeklyPrice: 187, tagline: "For absolute units. You know who you are.", image: "/images/plans/absolute-unit.jpg" },
+/** Subscription plans. Price is per delivery and includes delivery and Gum Club membership. */
+export const weeklyPlans: readonly Plan[] = [
+  { id: "light-heat", name: "Light Heat", kg: 75, price: 67, tagline: "Cosy nights and weekend fires.", image: "/images/plans/light-heat.jpg" },
+  { id: "toasty-home", name: "Toasty Home", kg: 150, price: 97, tagline: "The everyday winter warmer.", image: "/images/plans/toasty-home.jpg" },
+  { id: "full-gum", name: "Full Gum", kg: 225, price: 127, tagline: "For homes that live by the fire.", image: "/images/plans/full-gum.jpg" },
+  { id: "absolute-unit", name: "Absolute Unit", kg: 300, price: 187, tagline: "For absolute units. You know who you are.", image: "/images/plans/absolute-unit.jpg" },
 ];
+/** Alias: plans are no longer weekly-only. */
+export const plans = weeklyPlans;
+
+/** How often a customer can have their plan delivered. */
+export const frequencies = [
+  { id: "weekly", label: "Weekly", every: "week", adverb: "every week" },
+  { id: "fortnightly", label: "Fortnightly", every: "fortnight", adverb: "every fortnight" },
+  { id: "monthly", label: "Monthly", every: "month", adverb: "every month" },
+] as const;
+export type FrequencyId = (typeof frequencies)[number]["id"];
+export const defaultFrequency: FrequencyId = "weekly";
+
+/** Winter season sign-ups. Update each year. */
+export const season = {
+  name: "Winter 2027",
+  /** First deliveries of the season. */
+  firstDeliveries: "April 2027",
+  firstDeliveriesShort: "April",
+  /** Subscribers can cancel at any time. */
+  cancelAnytime: true,
+  /**
+   * Delivery capacity is genuinely limited by truck runs. Keep this wording truthful:
+   * never show invented counts, countdowns or "only X left" unless they are real.
+   */
+  limitedSpotsNote: "Delivery spots are limited. Each delivery run only fits so many homes, so spots go to whoever signs up first.",
+};
 
 export const weeklyPlanInclusions = [
   "Premium red gum firewood",
-  "Free weekly delivery",
+  "Free delivery, every delivery",
   "Gum Club membership",
+  "Cancel anytime",
 ] as const;
 
-export const lowestWeeklyPrice = Math.min(...weeklyPlans.map((p) => p.weeklyPrice));
+export const lowestPrice = Math.min(...weeklyPlans.map((p) => p.price));
 
 export type ServiceArea = {
   suburb: string;

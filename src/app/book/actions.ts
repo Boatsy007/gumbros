@@ -4,7 +4,7 @@ import { formatPrice } from "@/config/business";
 import { bookingEmail, bookingEnabled } from "@/lib/booking-config";
 import { findBookableSuburb } from "@/lib/coverage";
 import { clean, emailTable, looksLikeBot, rateLimited, validEmail, validPhone } from "@/lib/form-utils";
-import { quote, type BookingChoice } from "@/lib/pricing";
+import { isFrequency, quote, type BookingChoice } from "@/lib/pricing";
 
 export type BookingResult = { ok: true; reference: string } | { ok: false; error: string };
 
@@ -16,9 +16,11 @@ export async function submitBooking(formData: FormData): Promise<BookingResult> 
   if (looksLikeBot(formData)) return { ok: true, reference: newReference() };
   if (await rateLimited("booking")) return { ok: false, error: "Too many booking requests. Please try again a bit later." };
 
-  const choice: BookingChoice = { planId: clean(formData.get("planId")) };
+  const frequency = clean(formData.get("frequency"));
+  if (!isFrequency(frequency)) return { ok: false, error: "Please choose how often you'd like delivery." };
+  const choice: BookingChoice = { planId: clean(formData.get("planId")), frequency };
   const q = quote(choice);
-  if (!q) return { ok: false, error: "Please choose a weekly plan." };
+  if (!q) return { ok: false, error: "Please choose a plan." };
 
   const area = findBookableSuburb(clean(formData.get("suburb"), 80));
   if (!area) return { ok: false, error: "Please choose your suburb from our delivery areas." };
@@ -37,7 +39,7 @@ export async function submitBooking(formData: FormData): Promise<BookingResult> 
   }
 
   const reference = newReference();
-  const price = `${formatPrice(q.amount)} per week (AUD incl. GST)`;
+  const price = `${formatPrice(q.amount)} per delivery, ${q.frequencyLabel.toLowerCase()} (AUD incl. GST)`;
   const rows: [string, string][] = [
     ["Reference", reference],
     ["Order", `${q.title}: ${q.detail}`],
@@ -59,7 +61,7 @@ export async function submitBooking(formData: FormData): Promise<BookingResult> 
         from: bookingEmail.from,
         to: [bookingEmail.to],
         reply_to: email,
-        subject: `New booking request ${reference}: ${q.title}`,
+        subject: `New subscription sign-up ${reference}: ${q.title}`,
         ...emailTable(rows),
       }),
       cache: "no-store",

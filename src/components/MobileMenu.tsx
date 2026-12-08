@@ -14,6 +14,7 @@ export function MobileMenu() {
   const panelRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
+  const [top, setTop] = useState(72);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- portal target exists only after mount
   useEffect(() => setMounted(true), []);
@@ -30,6 +31,7 @@ export function MobileMenu() {
       }
     };
     document.addEventListener("keydown", onKey);
+    setTop(Math.max(0, buttonRef.current?.closest("header")?.getBoundingClientRect().bottom ?? 72));
     panelRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
     document.body.style.overflow = "hidden";
     return () => {
@@ -60,7 +62,8 @@ export function MobileMenu() {
         id={panelId}
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 top-[4.5rem] bottom-0 z-[60] overflow-y-auto bg-white lg:hidden"
+        style={{ top }}
+        className="fixed inset-x-0 bottom-0 z-[60] overflow-y-auto bg-white lg:hidden"
       >
         <nav aria-label="Mobile" className="container-x pt-6 pb-12">
           <ul className="divide-y divide-charcoal/10 border-y border-charcoal/10">

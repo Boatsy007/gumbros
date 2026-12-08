@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { Photo } from "./Photo";
 import { ChevronRight, Crown, Flame, Truck } from "lucide-react";
-import { formatPrice, weeklyPlans } from "@/config/business";
+import { formatPrice, season, weeklyPlans } from "@/config/business";
 import { orderHref } from "@/config/site";
 import { GstNote } from "./GstNote";
 import { assetExists } from "@/lib/assets";
 
 const perks = [
-  { icon: Crown, title: "Gum Club included", body: "Membership comes with every weekly plan." },
-  { icon: Truck, title: "Free weekly delivery", body: "On a regular schedule. No chasing the wood bloke." },
-  { icon: Flame, title: "Premium red gum", body: "Dense Australian hardwood. Long burns, big heat." },
+  { icon: Crown, title: "Gum Club included", body: "Members-only deals come with every plan." },
+  { icon: Truck, title: "Free delivery", body: "Weekly, fortnightly or monthly. No chasing the wood bloke." },
+  { icon: Flame, title: "Cancel anytime", body: "No lock-in contracts. Stop whenever you like." },
 ];
 
 export function WeeklyPlans() {
@@ -19,12 +19,12 @@ export function WeeklyPlans() {
     <section id="plans" aria-labelledby="plans-heading" className="section-y">
       <div className="container-x">
         <div className="reveal mx-auto max-w-2xl text-center">
-          <p className="eyebrow text-gum">Weekly plans</p>
+          <p className="eyebrow text-gum">{season.name} plans</p>
           <h2 id="plans-heading" className="mt-4 text-headline font-extrabold text-balance [font-stretch:92%]">
-            Never run out of wood again.
+            Lock in your winter wood.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-stone sm:text-xl">
-            Choose how much firewood you need. We&rsquo;ll take care of the rest.
+            Pick how much red gum you want per delivery, then how often: weekly, fortnightly or monthly. Sign up now for guaranteed delivery from {season.firstDeliveries}.
           </p>
         </div>
 
@@ -33,7 +33,7 @@ export function WeeklyPlans() {
             <li key={plan.id} className="reveal">
               <Link
                 href={orderHref(plan.id)}
-                aria-label={`${plan.name}: ${plan.kgPerWeek} kilograms per week, ${formatPrice(plan.weeklyPrice)} per week. Book this plan.`}
+                aria-label={`${plan.name}: ${plan.kg} kilograms per delivery, ${formatPrice(plan.price)} per delivery. Choose this plan.`}
                 className={`group grid h-full items-center gap-5 rounded-2xl bg-white p-3 pr-5 ${hasPhotos ? "grid-cols-[7.5rem_1fr]" : "grid-cols-1 px-5 py-5"} transition-shadow duration-300 hover:shadow-[0_20px_50px_-24px_rgba(25,25,25,0.35)] sm:grid-cols-1 sm:items-stretch sm:p-4 sm:pr-4`}
               >
                 {hasPhotos && (
@@ -41,7 +41,7 @@ export function WeeklyPlans() {
                   <Photo
                     tone="light"
                     src={plan.image}
-                    alt={`About ${plan.kgPerWeek} kg of split red gum firewood`}
+                    alt={`About ${plan.kg} kg of split red gum firewood`}
                     quality={85}
                     sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 120px"
                     className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]"
@@ -52,17 +52,17 @@ export function WeeklyPlans() {
                   <ChevronRight className="absolute top-1/2 right-0 size-5 -translate-y-1/2 text-stone sm:hidden" aria-hidden />
                   <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{plan.name}</h3>
                   <p className="mt-1 text-[0.9375rem] text-stone">
-                    <span className="font-semibold text-ink tabular-nums">{plan.kgPerWeek} kg</span> per week
+                    <span className="font-semibold text-ink tabular-nums">{plan.kg} kg</span> per delivery
                   </p>
                   <p className="mt-3 flex items-baseline gap-1 sm:mt-5">
                     <span className="text-3xl font-extrabold tracking-tight text-ember tabular-nums sm:text-[2.75rem]">
-                      {formatPrice(plan.weeklyPrice)}
+                      {formatPrice(plan.price)}
                     </span>
-                    <span className="font-semibold text-ember">/week</span>
+                    <span className="font-semibold text-ember">/delivery</span>
                   </p>
                   <p className="mt-2 mb-5 hidden text-[0.9375rem] leading-snug text-stone sm:block">{plan.tagline}</p>
                   <span className="mt-auto hidden min-h-11 w-full items-center justify-center rounded-full bg-charcoal text-[0.9375rem] font-semibold text-cream transition-colors group-hover:bg-ember-action sm:inline-flex">
-                    Book {plan.name}
+                    Choose {plan.name}
                   </span>
                 </div>
               </Link>
@@ -83,7 +83,7 @@ export function WeeklyPlans() {
         </ul>
 
         <p className="mt-6 text-center text-sm text-stone">
-          Every weekly plan includes premium red gum, free weekly delivery and Gum Club membership.
+          Every plan includes premium red gum, free delivery and Gum Club membership. Weekly, fortnightly or monthly. Cancel anytime.
         </p>
         <GstNote className="mt-1 text-center" />
       </div>

@@ -25,7 +25,7 @@ export function StructuredData() {
       "@id": `${siteUrl}/#business`,
       name: business.name,
       url: siteUrl,
-      logo: `${siteUrl}/images/logo.png`,
+      logo: `${siteUrl}/images/logo-gippsland.png`,
       description: business.product,
       address: {
         "@type": "PostalAddress",
@@ -42,7 +42,7 @@ export function StructuredData() {
         "@type": "OfferCatalog",
         name: "Red gum firewood",
         itemListElement: [
-          ...weeklyPlans.map((p) => offer(`${p.name} weekly plan (${p.kgPerWeek} kg per week)`, p.weeklyPrice, "week")),
+          ...weeklyPlans.map((p) => offer(`${p.name} plan (${p.kg} kg per delivery)`, p.price, "delivery")),
         ],
       },
     },

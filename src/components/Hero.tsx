@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Photo } from "./Photo";
 import { ArrowRight } from "lucide-react";
 import { orderHref } from "@/config/site";
+import { season } from "@/config/business";
 
 export function Hero() {
   return (
@@ -26,24 +27,29 @@ export function Hero() {
 
       <div className="container-x relative lg:flex lg:h-full lg:items-center">
         <div className="max-w-[38rem] pt-6 pb-14 sm:pt-8 sm:pb-16 lg:py-0">
+          <p className="hero-in mb-5 inline-flex items-center gap-2 rounded-full bg-ember-action px-4 py-1.5 text-sm font-bold text-white">
+            <span aria-hidden className="size-2 animate-pulse rounded-full bg-white" />
+            {season.name} sign-ups now open
+          </p>
           <h1 id="hero-heading" className="hero-in text-display font-extrabold text-balance [font-stretch:92%]">
             Don&rsquo;t stay <span className="text-ember">frozen</span> this winter.
           </h1>
           <p className="hero-in-delay mt-5 max-w-[28rem] text-lg leading-relaxed text-white/85 sm:mt-7 sm:text-xl">
-            Premium red gum firewood. Delivered to your door. No mucking around.
+            Premium red gum, delivered weekly, fortnightly or monthly. Sign up now for guaranteed delivery from {season.firstDeliveries}. Cancel anytime.
           </p>
           <div className="hero-in-delay mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
             <Link href={orderHref()} className="btn-primary min-h-14 px-8 text-base">
-              Book now
+              Sign up now
               <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link
               href="/#plans"
               className="btn min-h-14 border border-white/35 px-8 text-base text-white hover:border-white hover:bg-white hover:text-charcoal"
             >
-              Explore weekly plans
+              See the plans
             </Link>
           </div>
+          <p className="hero-in-delay mt-5 text-sm font-semibold text-white/75">Delivery spots are limited. First in, first served.</p>
         </div>
       </div>
     </section>

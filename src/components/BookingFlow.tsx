@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Check, CheckCircle2, MapPin } from "lucide-react";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { submitBooking, type BookingResult } from "@/app/book/actions";
-import { approvedAreas, formatPrice, weeklyPlans } from "@/config/business";
+import { approvedAreas, formatPrice, frequencies, plans, season } from "@/config/business";
 import { routes } from "@/config/site";
 import { checkCoverage, findBookableSuburb } from "@/lib/coverage";
 import { quote, type BookingChoice } from "@/lib/pricing";
@@ -77,10 +77,10 @@ export function BookingFlow({ initial, initialSuburb = "", enabled }: { initial:
     return (
       <div className="mx-auto max-w-xl py-10 text-center">
         <CheckCircle2 className="mx-auto size-14 text-gum" aria-hidden />
-        <h2 ref={successRef} tabIndex={-1} className="mt-6 text-4xl font-extrabold tracking-tight focus:outline-none">Booking request received.</h2>
+        <h2 ref={successRef} tabIndex={-1} className="mt-6 text-4xl font-extrabold tracking-tight focus:outline-none">You&rsquo;re in for winter.</h2>
         <p className="mt-4 text-lg text-stone">
           Reference <strong className="text-charcoal">{result.reference}</strong>. We&rsquo;ll be in touch to confirm your
-          delivery. Nothing has been charged.
+          spot and your first delivery in {season.firstDeliveries}. Nothing has been charged, and you can cancel anytime.
         </p>
         <Link href="/" className="btn-dark mt-8">Back to home</Link>
       </div>
@@ -97,21 +97,37 @@ export function BookingFlow({ initial, initialSuburb = "", enabled }: { initial:
       className="grid gap-10 lg:grid-cols-12 lg:gap-14"
     >
       <div className="lg:col-span-7">
-        <Step n={1} title="Choose your weekly plan">
+        <Step n={1} title="Choose your plan">
           <fieldset className="grid gap-2.5">
-            <legend className="sr-only">Weekly plan</legend>
-            {weeklyPlans.map((p) => (
-                  <Option key={p.id} name="planId" value={p.id} selected={choice.planId === p.id} onSelect={() => setChoice({ planId: p.id })}>
+            <legend className="sr-only">How much firewood per delivery</legend>
+            {plans.map((p) => (
+                  <Option key={p.id} name="planId" value={p.id} selected={choice.planId === p.id} onSelect={() => setChoice({ ...choice, planId: p.id })}>
                     <span>
                       <span className="font-semibold">{p.name}</span>
-                      <span className="ml-2 text-stone">{p.kgPerWeek} kg / week</span>
+                      <span className="ml-2 text-stone">{p.kg} kg</span>
                     </span>
                     <span className="font-bold tabular-nums">
-                      {formatPrice(p.weeklyPrice)}
-                      <span className="font-medium text-stone">/wk</span>
+                      {formatPrice(p.price)}
+                      <span className="font-medium text-stone"> /delivery</span>
                     </span>
                   </Option>
                 ))}
+          </fieldset>
+          <fieldset className="mt-8">
+            <legend className="mb-3 text-lg font-bold tracking-tight">How often?</legend>
+            <div className="grid grid-cols-3 gap-2 rounded-full bg-sand p-1">
+              {frequencies.map((f) => (
+                <label
+                  key={f.id}
+                  className={`flex min-h-11 cursor-pointer items-center justify-center rounded-full text-[0.9375rem] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ember ${
+                    choice.frequency === f.id ? "bg-white text-charcoal shadow-sm" : "text-stone hover:text-charcoal"
+                  }`}
+                >
+                  <input type="radio" name="frequency" value={f.id} checked={choice.frequency === f.id} onChange={() => setChoice({ ...choice, frequency: f.id })} className="sr-only" />
+                  {f.label}
+                </label>
+              ))}
+            </div>
           </fieldset>
         </Step>
 
@@ -208,7 +224,7 @@ export function BookingFlow({ initial, initialSuburb = "", enabled }: { initial:
               <p className="mt-1 text-cream/70">{q.detail}</p>
               <p className="mt-6 flex items-baseline gap-2 border-t border-cream/12 pt-6">
                 <span className="text-5xl font-extrabold tracking-tight tabular-nums">{formatPrice(q.amount)}</span>
-                <span className="text-cream/70">per week</span>
+                <span className="text-cream/70">per delivery, {q.frequencyLabel.toLowerCase()}</span>
               </p>
               <p className="mt-2 text-sm text-cream/60">AUD, including GST. {q.deliveryNote}</p>
             </>
@@ -220,13 +236,18 @@ export function BookingFlow({ initial, initialSuburb = "", enabled }: { initial:
 
           {enabled ? (
             <button type="submit" disabled={pending || !bookable} className="btn-primary mt-8 min-h-14 w-full text-base disabled:cursor-not-allowed disabled:opacity-50">
-              {pending ? "Sending…" : "Request booking"}
+              {pending ? "Sending…" : "Reserve my spot"}
             </button>
           ) : (
             <span className="btn mt-8 min-h-14 w-full cursor-not-allowed bg-cream/10 text-base text-cream/60" aria-disabled>
-              Booking opens soon
+              Sign-ups open very soon
             </span>
           )}
+          <ul className="mt-6 space-y-2 border-t border-cream/12 pt-6 text-sm text-cream/80">
+            <li>Guaranteed delivery from {season.firstDeliveries} when you sign up now.</li>
+            <li>Cancel anytime.</li>
+            <li>{season.limitedSpotsNote}</li>
+          </ul>
           <p className="mt-4 text-center text-xs leading-relaxed text-cream/55">
             No payment is taken online. We&rsquo;ll confirm your delivery before anything is charged.{" "}
             <Link href={routes.privacy} className="text-cream underline underline-offset-2 hover:text-white">Privacy</Link>

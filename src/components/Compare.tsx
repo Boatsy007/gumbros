@@ -14,7 +14,7 @@ export function Compare() {
           id="compare-heading"
           eyebrow="How we compare"
           title="Same red gum. No giant woodpile."
-          intro="Weekly red gum with free delivery, instead of one big truckload. Here's how we compare with another local supplier, using the details they publish."
+          intro="Red gum on a regular schedule with free delivery, instead of one big truckload. Here's how we compare with another local supplier, using the details they publish."
         />
         <div className="reveal mt-10">
           <ComparisonTable compact />

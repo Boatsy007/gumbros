@@ -3,9 +3,9 @@ import Link from "next/link";
 import { business } from "@/config/business";
 import { assetExists } from "@/lib/assets";
 
-const LOGO = "/images/logo.png";
+const LOGO = "/images/logo-gippsland.png";
 
-/** The supplied Gippsland Firewood logo (public/images/logo.png, ~1.64:1). Text fallback on previews only. */
+/** The supplied Gippsland Firewood logo (public/images/logo-gippsland.png, ~1.64:1). Text fallback on previews only. */
 export function Logo({ className = "h-12 w-24", priority = false }: { className?: string; priority?: boolean }) {
   return (
     <Link href="/" aria-label={`${business.name} home`} className={`relative flex shrink-0 items-center ${className}`}>

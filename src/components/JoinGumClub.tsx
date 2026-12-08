@@ -27,7 +27,7 @@ export function JoinGumClub({ enabled }: { enabled: boolean }) {
         <CheckCircle2 className="mx-auto size-12 text-gum" aria-hidden />
         <h2 ref={doneRef} tabIndex={-1} className="mt-4 text-3xl font-extrabold tracking-tight focus:outline-none">Welcome to {gumClub.name}.</h2>
         <p className="mt-3 text-stone">We&rsquo;ll be in touch by email to confirm your membership.</p>
-        <Link href={routes.book} className="btn-primary mt-6">Choose your weekly plan</Link>
+        <Link href={routes.book} className="btn-primary mt-6">Choose your plan</Link>
       </div>
     );
   }

@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { formatPrice, gumClub, lowestWeeklyPrice, weeklyPlans } from "@/config/business";
+import { formatPrice, gumClub, lowestPrice, weeklyPlans } from "@/config/business";
 
 /** Price tokens resolved from central config, so articles never go stale. */
 const tokens: Record<string, string> = {
-  lowestWeekly: formatPrice(lowestWeeklyPrice),
-  clubDelivery: gumClub.deliveryFee === 0 ? "free weekly delivery" : `${formatPrice(gumClub.deliveryFee)} delivery`,
-  lightKg: String(Math.min(...weeklyPlans.map((p) => p.kgPerWeek))),
-  maxKg: String(Math.max(...weeklyPlans.map((p) => p.kgPerWeek))),
+  lowestPrice: formatPrice(lowestPrice),
+  clubDelivery: gumClub.deliveryFee === 0 ? "free delivery" : `${formatPrice(gumClub.deliveryFee)} delivery`,
+  lightKg: String(Math.min(...weeklyPlans.map((p) => p.kg))),
+  maxKg: String(Math.max(...weeklyPlans.map((p) => p.kg))),
 };
-const planList = weeklyPlans.map((p) => `${p.name}: ${p.kgPerWeek} kg a week for ${formatPrice(p.weeklyPrice)}. ${p.tagline}`);
+const planList = weeklyPlans.map((p) => `${p.name}: ${p.kg} kg per delivery for ${formatPrice(p.price)}. ${p.tagline}`);
 
 export const fill = (s: string) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => tokens[k] ?? `{{${k}}}`);
 

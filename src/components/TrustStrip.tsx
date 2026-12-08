@@ -1,12 +1,12 @@
-import { Flame, MapPin, Truck, Wallet } from "lucide-react";
-import { business, formatPrice, lowestWeeklyPrice } from "@/config/business";
+import { CalendarCheck, Flame, MapPin, Wallet } from "lucide-react";
+import { business, formatPrice, lowestPrice, season } from "@/config/business";
 
 export function TrustStrip() {
   const items = [
     { icon: MapPin, text: `Local to ${business.baseTown}, Gippsland` },
     { icon: Flame, text: "Premium seasoned red gum" },
-    { icon: Truck, text: "Delivering across Central Gippsland" },
-    { icon: Wallet, text: `Weekly plans from ${formatPrice(lowestWeeklyPrice)}` },
+    { icon: CalendarCheck, text: `Deliveries start ${season.firstDeliveries}` },
+    { icon: Wallet, text: `From ${formatPrice(lowestPrice)} a delivery. Cancel anytime.` },
   ];
   return (
     <section aria-label="Why Gippsland Firewood" className="border-b border-charcoal/8 bg-white">

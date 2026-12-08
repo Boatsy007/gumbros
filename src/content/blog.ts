@@ -45,8 +45,8 @@ const guides: Article[] = [
       {
         heading: "Why weight is clearer",
         body: [
-          "A kilogram is a kilogram. When you buy by weight, you know exactly how much wood you're paying for, and you can compare one week to the next.",
-          "Our [weekly plans](/#plans) deliver a set weight of premium seasoned red gum every week, from {{lightKg}} kg to {{maxKg}} kg, starting at {{lowestWeekly}} a week including GST:",
+          "A kilogram is a kilogram. When you buy by weight, you know exactly how much wood you're paying for, and you can compare one delivery to the next.",
+          "Our [plans](/#plans) deliver a set weight of premium seasoned red gum weekly, fortnightly or monthly, from {{lightKg}} kg to {{maxKg}} kg, starting at {{lowestPrice}} a delivery including GST:",
           "{{planList}}",
         ],
       },
@@ -60,7 +60,7 @@ const guides: Article[] = [
             "Is delivery included?",
             "Are prices shown including GST?",
           ],
-          "Ready to sort your winter? [Book a weekly plan](/book) in a couple of minutes.",
+          "Ready to sort your winter? [Sign up for winter](/book) in a couple of minutes.",
         ],
       },
     ],
@@ -95,11 +95,11 @@ const guides: Article[] = [
         ],
       },
       {
-        heading: "Matching a weekly plan to your home",
+        heading: "Matching a regular plan to your home",
         body: [
-          "Our weekly plans give you a set amount of red gum every week, so you can choose the size that matches how you use your fire:",
+          "Our plans give you a set amount of red gum on a regular schedule, weekly, fortnightly or monthly, so you can choose the size that matches how you use your fire:",
           "{{planList}}",
-          "Every weekly plan includes free weekly delivery and Gum Club membership. Start with the plan that sounds closest, and move up or down once you know how quickly you burn through it.",
+          "Every plan includes free delivery and Gum Club membership. Start with the plan that sounds closest, and move up or down once you know how quickly you burn through it.",
           "Wondering why we sell by weight? Here's [why we sell firewood by the kilo](/blog/why-we-sell-firewood-by-weight).",
         ],
       },
@@ -146,20 +146,20 @@ const guides: Article[] = [
       {
         heading: "Short on space?",
         body: [
-          "If you don't have room for a big woodpile, a [weekly plan](/#plans) is the answer: a smaller, manageable amount of red gum arrives on a regular schedule, so you only need to store a week's worth at a time.",
+          "If you don't have room for a big woodpile, a [firewood plan](/#plans) is the answer: a smaller, manageable amount of red gum arrives on a regular schedule, so you only need to store one delivery's worth at a time.",
         ],
       },
     ],
   },
   {
     slug: "firewood-subscription-vs-bulk-load",
-    title: "Firewood subscription or one big load? Why we deliver weekly",
+    title: "Firewood subscription or one big load? Why we deliver on a schedule",
     description:
-      "Buying a big load of firewood before winter means storage, stacking and guesswork. Here's how a weekly red gum subscription compares, and who it suits.",
+      "Buying a big load of firewood before winter means storage, stacking and guesswork. Here's how a red gum subscription compares, and who it suits.",
     published: "2026-12-08",
     readMinutes: 4,
     intro: [
-      "The traditional way to buy firewood is one big load before winter. It works, but it comes with a woodpile, a weekend of stacking and a guess about how much you'll need. We built Gippsland Firewood around a different idea: a set amount of red gum, delivered every week.",
+      "The traditional way to buy firewood is one big load before winter. It works, but it comes with a woodpile, a weekend of stacking and a guess about how much you'll need. We built Gippsland Firewood around a different idea: a set amount of red gum, delivered weekly, fortnightly or monthly.",
     ],
     sections: [
       {
@@ -174,9 +174,9 @@ const guides: Article[] = [
         ],
       },
       {
-        heading: "How a weekly subscription works",
+        heading: "How a firewood subscription works",
         body: [
-          "Choose a plan by weight and we deliver that much premium seasoned red gum every week. Plans start at {{lowestWeekly}} a week, and every plan includes free weekly delivery and Gum Club membership.",
+          "Choose a plan by weight and we deliver that much premium seasoned red gum weekly, fortnightly or monthly. Plans start at {{lowestPrice}} a delivery, and every plan includes free delivery and Gum Club membership.",
           "{{planList}}",
         ],
       },
@@ -194,7 +194,7 @@ const guides: Article[] = [
       {
         heading: "The bottom line",
         body: [
-          "A weekly subscription means you only ever store a week's worth of wood, you never run out, and you know exactly what it costs each week. [Booking takes a couple of minutes](/book), and you'll see your price before you confirm.",
+          "A subscription means you only ever store one delivery's worth of wood, you never run out, and you know exactly what each delivery costs. [Booking takes a couple of minutes](/book), and you'll see your price before you confirm.",
         ],
       },
     ],

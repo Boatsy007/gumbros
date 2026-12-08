@@ -12,7 +12,7 @@ export default function AccountPage() {
   return (
     <SimplePage eyebrow="Account" title="Customer accounts are coming soon.">
       <p>
-        Soon you&rsquo;ll be able to sign in to manage your weekly plan, your Gum Club membership and your deliveries.
+        Soon you&rsquo;ll be able to sign in to manage your plan, your Gum Club membership and your deliveries.
         There&rsquo;s nothing to sign in to just yet.
       </p>
       <div className="pt-4">

@@ -8,7 +8,7 @@ import { towns } from "@/content/towns";
 
 export const metadata: Metadata = {
   title: "Firewood Guides and Advice",
-  description: "Straight-talking firewood guides from Gippsland Firewood: how much wood you need, how to store it, and why weekly delivery beats a giant woodpile.",
+  description: "Straight-talking firewood guides from Gippsland Firewood: how much wood you need, how to store it, and why regular delivery beats a giant woodpile.",
   alternates: { canonical: "/blog" },
 };
 

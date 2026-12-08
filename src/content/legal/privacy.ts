@@ -23,7 +23,7 @@ export const privacyPolicy: LegalDoc = {
         [
           "your name, mobile number and email address",
           "your delivery address and any unloading instructions you give us (for example, where to drop the wood or a note about your dog)",
-          "what you've ordered, your weekly plan and Gum Club membership, and your delivery history",
+          "what you've ordered, your plan and Gum Club membership, and your delivery history",
           "messages you send us",
           "payment details, once online payments are available. These are handled by our payment provider and we don't store full card numbers.",
         ],
@@ -34,7 +34,7 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "How we collect it",
       body: [
-        "We collect personal information directly from you: when you submit a booking request, join a weekly plan or the Gum Club, or contact us. You don't have to give us your details, but we can't take a booking or deliver firewood without them.",
+        "We collect personal information directly from you: when you submit a booking request, sign up for a plan or the Gum Club, or contact us. You don't have to give us your details, but we can't take a booking or deliver firewood without them.",
       ],
     },
     {
