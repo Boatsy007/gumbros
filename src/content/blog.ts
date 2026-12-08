@@ -11,11 +11,15 @@ export type Article = {
   description: string;
   published: string; // ISO date
   readMinutes: number;
+  /** ISO date facts were last checked (comparison articles). */
+  updated?: string;
   intro: ArticleBlock[];
   sections: { heading: string; body: ArticleBlock[] }[];
 };
 
-export const articles: Article[] = [
+import { comparisonArticles } from "./blog-compare";
+
+const guides: Article[] = [
   {
     slug: "what-is-a-loose-cubic-metre",
     title: "What is a loose cubic metre of firewood?",
@@ -191,5 +195,7 @@ export const articles: Article[] = [
     ],
   },
 ];
+
+export const articles: Article[] = [...comparisonArticles, ...guides];
 
 export const articleBySlug = (slug: string) => articles.find((a) => a.slug === slug);

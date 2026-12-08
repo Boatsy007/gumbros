@@ -1,3 +1,4 @@
+import { Compare } from "@/components/Compare";
 import { DeliveryAreas } from "@/components/DeliveryAreas";
 import { Faq } from "@/components/Faq";
 import { FinalCta } from "@/components/FinalCta";
@@ -26,6 +27,7 @@ export default function HomePage() {
         <Promo />
         <HowItWorks />
         <DeliveryAreas />
+        <Compare />
         <Faq />
         <FinalCta />
       </main>
