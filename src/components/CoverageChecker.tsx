@@ -54,6 +54,11 @@ export function CoverageChecker() {
           <p className="text-xl leading-snug font-semibold text-charcoal">
             <span className="text-gum">Yes, we deliver to </span>
             {joinNames(result.matches.map((m) => m.suburb))}.
+            {result.via === "postcode" && (
+              <span className="mt-1 block text-base font-normal text-stone">
+                Other suburbs in that postcode may not be covered yet, so check yours by name.
+              </span>
+            )}
           </p>
         )}
         {result?.status === "unconfirmed" && (

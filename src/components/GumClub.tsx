@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Photo } from "./Photo";
 import { Check } from "lucide-react";
 import { gumClub } from "@/config/business";
-import { orderHref, routes } from "@/config/site";
+import { routes } from "@/config/site";
 
 export function GumClub() {
   return (
     <section id="gum-club" aria-labelledby="gum-club-heading" className="section-y bg-charcoal text-cream">
       <div className="container-x grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="reveal relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-2xl sm:aspect-[3/2] sm:max-w-none lg:col-span-5 lg:aspect-[4/5] lg:max-w-[28rem]">
+        <div className="reveal relative aspect-[16/10] w-full overflow-hidden rounded-2xl lg:col-span-5 lg:aspect-[4/5] lg:max-w-[28rem]">
           <Photo
             tone="dark"
             src="/images/gum-club.jpg"
@@ -36,7 +36,7 @@ export function GumClub() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Link href={orderHref("gum-club")} className="btn-primary">
+              <Link href="/#plans" className="btn-primary">
                 Join the Gum Club
               </Link>
               <Link href={routes.giveawayTerms} className="text-sm text-cream/65 transition-colors hover:text-cream">

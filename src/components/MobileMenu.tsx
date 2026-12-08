@@ -9,6 +9,7 @@ export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -19,6 +20,7 @@ export function MobileMenu() {
       }
     };
     document.addEventListener("keydown", onKey);
+    panelRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
@@ -45,8 +47,9 @@ export function MobileMenu() {
 
       <div
         id={panelId}
+        ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 top-[4.5rem] bottom-0 z-40 overflow-y-auto bg-white"
+        className="fixed inset-x-0 top-[4.5rem] bottom-0 z-[60] overflow-y-auto bg-white"
       >
         <nav aria-label="Mobile" className="container-x pt-6 pb-12">
           <ul className="divide-y divide-charcoal/10 border-y border-charcoal/10">

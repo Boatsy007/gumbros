@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { Check, CheckCircle2, MapPin } from "lucide-react";
-import { useId, useState, useTransition } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { submitBooking, type BookingResult } from "@/app/book/actions";
 import { approvedAreas, formatPrice, oneOff, weeklyPlans } from "@/config/business";
 import { routes } from "@/config/site";
-import { checkCoverage } from "@/lib/coverage";
+import { checkCoverage, findBookableSuburb } from "@/lib/coverage";
 import { quote, type BookingChoice } from "@/lib/pricing";
 
 const field =
@@ -39,7 +39,7 @@ function Option({
 }) {
   return (
     <label
-      className={`relative flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition-colors ${
+      className={`relative flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ember ${
         selected ? "border-charcoal bg-white ring-1 ring-charcoal" : "border-charcoal/15 bg-white hover:border-charcoal/40"
       }`}
     >
@@ -58,19 +58,26 @@ function Option({
 export function BookingFlow({ initial, enabled }: { initial: BookingChoice; enabled: boolean }) {
   const [choice, setChoice] = useState<BookingChoice>(initial);
   const [suburb, setSuburb] = useState("");
+  const [checkedSuburb, setCheckedSuburb] = useState("");
+  const [startedAt] = useState(() => Date.now());
+  const successRef = useRef<HTMLHeadingElement>(null);
   const [result, setResult] = useState<BookingResult | null>(null);
   const [pending, startTransition] = useTransition();
   const ids = { suburb: useId(), street: useId(), name: useId(), phone: useId(), email: useId(), notes: useId() };
 
   const q = quote(choice);
-  const coverage = suburb.trim() ? checkCoverage(suburb) : null;
-  const covered = coverage?.status === "covered";
+  const coverage = checkedSuburb.trim() ? checkCoverage(checkedSuburb) : null;
+  const bookable = findBookableSuburb(suburb);
+
+  useEffect(() => {
+    if (result?.ok) successRef.current?.focus();
+  }, [result]);
 
   if (result?.ok) {
     return (
       <div className="mx-auto max-w-xl py-10 text-center">
         <CheckCircle2 className="mx-auto size-14 text-gum" aria-hidden />
-        <h1 className="mt-6 text-4xl font-extrabold tracking-tight">Booking request received.</h1>
+        <h2 ref={successRef} tabIndex={-1} className="mt-6 text-4xl font-extrabold tracking-tight focus:outline-none">Booking request received.</h2>
         <p className="mt-4 text-lg text-stone">
           Reference <strong className="text-charcoal">{result.reference}</strong>. We&rsquo;ll be in touch to confirm your
           delivery. Nothing has been charged.
@@ -91,27 +98,34 @@ export function BookingFlow({ initial, enabled }: { initial: BookingChoice; enab
     >
       <div className="lg:col-span-7">
         <Step n={1} title="Choose your firewood">
-          <div className="grid grid-cols-2 gap-2 rounded-full bg-sand p-1" role="radiogroup" aria-label="Order type">
-            {(["one-off", "weekly"] as const).map((k) => (
-              <button
-                key={k}
-                type="button"
-                role="radio"
-                aria-checked={choice.kind === k}
-                onClick={() =>
-                  setChoice(k === "one-off" ? { kind: k, quantity: oneOff.quantities[0] } : { kind: k, planId: weeklyPlans[1]!.id })
-                }
-                className={`min-h-11 rounded-full text-[0.9375rem] font-semibold transition-colors ${
-                  choice.kind === k ? "bg-white text-charcoal shadow-sm" : "text-stone hover:text-charcoal"
-                }`}
-              >
-                {k === "one-off" ? "One-off load" : "Weekly plan"}
-              </button>
-            ))}
-          </div>
-          <input type="hidden" name="kind" value={choice.kind} />
+          <fieldset>
+            <legend className="sr-only">Order type</legend>
+            <div className="grid grid-cols-2 gap-2 rounded-full bg-sand p-1">
+              {(["one-off", "weekly"] as const).map((k) => (
+                <label
+                  key={k}
+                  className={`flex min-h-11 cursor-pointer items-center justify-center rounded-full text-[0.9375rem] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ember ${
+                    choice.kind === k ? "bg-white text-charcoal shadow-sm" : "text-stone hover:text-charcoal"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="kind"
+                    value={k}
+                    checked={choice.kind === k}
+                    onChange={() =>
+                      setChoice(k === "one-off" ? { kind: k, quantity: oneOff.quantities[0] } : { kind: k, planId: weeklyPlans[1]!.id })
+                    }
+                    className="sr-only"
+                  />
+                  {k === "one-off" ? "One-off load" : "Weekly plan"}
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
-          <div className="mt-5 grid gap-2.5">
+          <fieldset className="mt-5 grid gap-2.5">
+            <legend className="sr-only">{choice.kind === "one-off" ? "How much firewood" : "Weekly plan"}</legend>
             {choice.kind === "one-off"
               ? oneOff.quantities.map((qty) => (
                   <Option key={qty} name="quantity" value={String(qty)} selected={choice.quantity === qty} onSelect={() => setChoice({ kind: "one-off", quantity: qty })}>
@@ -134,16 +148,20 @@ export function BookingFlow({ initial, enabled }: { initial: BookingChoice; enab
                     </span>
                   </Option>
                 ))}
-          </div>
+          </fieldset>
         </Step>
 
         <Step n={2} title="Where are we delivering?">
-          <label htmlFor={ids.suburb} className="mb-2 block text-sm font-semibold">Suburb or postcode</label>
+          <label htmlFor={ids.suburb} className="mb-2 block text-sm font-semibold">Suburb</label>
           <input
             id={ids.suburb}
             name="suburb"
             value={suburb}
-            onChange={(e) => setSuburb(e.target.value)}
+            onChange={(e) => {
+              setSuburb(e.target.value);
+              if (findBookableSuburb(e.target.value)) setCheckedSuburb(e.target.value);
+            }}
+            onBlur={() => setCheckedSuburb(suburb)}
             autoComplete="address-level2"
             placeholder="e.g. Traralgon"
             className={field}
@@ -154,10 +172,13 @@ export function BookingFlow({ initial, enabled }: { initial: BookingChoice; enab
             {approvedAreas.map((a) => <option key={a.suburb} value={a.suburb} />)}
           </datalist>
           <p aria-live="polite" className="mt-2 min-h-6 text-sm">
-            {coverage?.status === "covered" && (
+            {coverage?.status === "covered" && coverage.via === "suburb" && (
               <span className="inline-flex items-center gap-1.5 font-semibold text-gum">
                 <MapPin className="size-4" aria-hidden /> We deliver to {coverage.matches.map((m) => m.suburb).join(" and ")}.
               </span>
+            )}
+            {coverage?.status === "covered" && coverage.via === "postcode" && (
+              <span className="text-ink">Please enter your suburb name: {coverage.matches.map((m) => m.suburb).join(" or ")}?</span>
             )}
             {coverage?.status === "unconfirmed" && (
               <span className="text-ink">We can&rsquo;t confirm delivery there yet. We deliver to {approvedAreas.map((a) => a.suburb).join(", ")}.</span>
@@ -200,6 +221,7 @@ export function BookingFlow({ initial, enabled }: { initial: BookingChoice; enab
               </div>
               <div aria-hidden className="hidden">
                 <input name="company" tabIndex={-1} autoComplete="off" />
+                <input type="hidden" name="t" value={startedAt} />
               </div>
             </div>
           ) : (
@@ -233,7 +255,7 @@ export function BookingFlow({ initial, enabled }: { initial: BookingChoice; enab
           )}
 
           {enabled ? (
-            <button type="submit" disabled={pending || !covered} className="btn-primary mt-8 min-h-14 w-full text-base disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="submit" disabled={pending || !bookable} className="btn-primary mt-8 min-h-14 w-full text-base disabled:cursor-not-allowed disabled:opacity-50">
               {pending ? "Sending…" : "Request booking"}
             </button>
           ) : (
@@ -243,7 +265,7 @@ export function BookingFlow({ initial, enabled }: { initial: BookingChoice; enab
           )}
           <p className="mt-4 text-center text-xs leading-relaxed text-cream/55">
             No payment is taken online. We&rsquo;ll confirm your delivery before anything is charged.{" "}
-            <Link href={routes.privacy} className="text-cream/75 hover:text-cream">Privacy</Link>
+            <Link href={routes.privacy} className="text-cream underline underline-offset-2 hover:text-white">Privacy</Link>
           </p>
         </div>
       </aside>

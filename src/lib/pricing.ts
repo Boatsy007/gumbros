@@ -38,6 +38,6 @@ export function quote(choice: BookingChoice): Quote | null {
 /** Maps a homepage `?select=` value to a starting choice. */
 export function choiceFromSelect(select: string | undefined): BookingChoice {
   if (select && weeklyPlans.some((p) => p.id === select)) return { kind: "weekly", planId: select };
-  if (select === "gum-club" || select === "weekly") return { kind: "weekly", planId: weeklyPlans[1]?.id ?? "" };
+  if (select === "weekly") return { kind: "weekly", planId: weeklyPlans[1]?.id ?? "" };
   return { kind: "one-off", quantity: oneOff.quantities[0] };
 }

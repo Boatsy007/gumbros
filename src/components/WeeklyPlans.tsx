@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Photo } from "./Photo";
-import { Crown, Flame, Truck } from "lucide-react";
+import { ChevronRight, Crown, Flame, Truck } from "lucide-react";
 import { formatPrice, weeklyPlans } from "@/config/business";
 import { orderHref } from "@/config/site";
 import { GstNote } from "./GstNote";
@@ -48,7 +48,8 @@ export function WeeklyPlans() {
                   />
                 </div>
                 )}
-                <div className="sm:px-2 sm:pt-2 sm:pb-3">
+                <div className="relative sm:flex sm:h-full sm:flex-col sm:px-2 sm:pt-2 sm:pb-3">
+                  <ChevronRight className="absolute top-1/2 right-0 size-5 -translate-y-1/2 text-stone sm:hidden" aria-hidden />
                   <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{plan.name}</h3>
                   <p className="mt-1 text-[0.9375rem] text-stone">
                     <span className="font-semibold text-ink tabular-nums">{plan.kgPerWeek} kg</span> per week
@@ -59,8 +60,8 @@ export function WeeklyPlans() {
                     </span>
                     <span className="font-semibold text-ember">/week</span>
                   </p>
-                  <p className="mt-2 hidden text-[0.9375rem] leading-snug text-stone sm:block">{plan.tagline}</p>
-                  <span className="mt-5 hidden min-h-11 w-full items-center justify-center rounded-full bg-charcoal text-[0.9375rem] font-semibold text-cream transition-colors group-hover:bg-ember-action sm:inline-flex">
+                  <p className="mt-2 mb-5 hidden text-[0.9375rem] leading-snug text-stone sm:block">{plan.tagline}</p>
+                  <span className="mt-auto hidden min-h-11 w-full items-center justify-center rounded-full bg-charcoal text-[0.9375rem] font-semibold text-cream transition-colors group-hover:bg-ember-action sm:inline-flex">
                     Book {plan.name}
                   </span>
                 </div>

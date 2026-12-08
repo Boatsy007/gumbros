@@ -2,7 +2,8 @@
 
 import { formatPrice } from "@/config/business";
 import { bookingEmail, bookingEnabled } from "@/lib/booking-config";
-import { checkCoverage } from "@/lib/coverage";
+import { headers } from "next/headers";
+import { findBookableSuburb } from "@/lib/coverage";
 import { quote, type BookingChoice } from "@/lib/pricing";
 
 export type BookingResult = { ok: true; reference: string } | { ok: false; error: string };
@@ -13,11 +14,33 @@ const clean = (v: FormDataEntryValue | null, max = 200) =>
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+// Best-effort per-instance rate limit. Add Vercel BotID / Turnstile for stronger protection at scale.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+
+function rateLimited(key: string) {
+  const now = Date.now();
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(key, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > MAX_PER_WINDOW;
+}
+
+const newReference = () => `GB-${crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase()}`;
+
 export async function submitBooking(formData: FormData): Promise<BookingResult> {
   if (!bookingEnabled) return { ok: false, error: "Online booking isn't open yet." };
 
-  // Honeypot: real people never fill this hidden field.
-  if (clean(formData.get("company"))) return { ok: true, reference: "GB-000000" };
+  // Honeypot and minimum fill time: real people never fill the hidden field or submit within 3 seconds.
+  const startedAt = Number(clean(formData.get("t")));
+  if (clean(formData.get("company")) || !startedAt || Date.now() - startedAt < 3000) {
+    return { ok: true, reference: newReference() };
+  }
+
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (rateLimited(ip)) return { ok: false, error: "Too many booking requests. Please try again a bit later." };
 
   const kind = clean(formData.get("kind"));
   const choice: BookingChoice | null =
@@ -29,9 +52,8 @@ export async function submitBooking(formData: FormData): Promise<BookingResult> 
   const q = choice && quote(choice);
   if (!q) return { ok: false, error: "Please choose your firewood." };
 
-  const suburb = clean(formData.get("suburb"), 80);
-  const coverage = checkCoverage(suburb);
-  if (coverage.status !== "covered") return { ok: false, error: "We can't confirm delivery to that suburb yet." };
+  const area = findBookableSuburb(clean(formData.get("suburb"), 80));
+  if (!area) return { ok: false, error: "Please choose your suburb from our delivery areas." };
 
   const street = clean(formData.get("street"), 160);
   const name = clean(formData.get("name"), 100);
@@ -41,10 +63,15 @@ export async function submitBooking(formData: FormData): Promise<BookingResult> 
 
   if (!street) return { ok: false, error: "Please enter your street address." };
   if (!name) return { ok: false, error: "Please enter your name." };
-  if (!/^[+\d][\d\s()-]{7,}$/.test(phone)) return { ok: false, error: "Please enter a valid phone number." };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "Please enter a valid email address." };
+  const digits = phone.replace(/\D/g, "");
+  if (!/^[+\d\s()-]+$/.test(phone) || digits.length < 8 || digits.length > 12) {
+    return { ok: false, error: "Please enter a valid phone number." };
+  }
+  if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
+    return { ok: false, error: "Please enter a valid email address." };
+  }
 
-  const reference = `GB-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+  const reference = newReference();
   const price = `${formatPrice(q.amount)}${q.cadence === "week" ? " per week" : ""} (AUD incl. GST)`;
   const rows: [string, string][] = [
     ["Reference", reference],
@@ -54,7 +81,7 @@ export async function submitBooking(formData: FormData): Promise<BookingResult> 
     ["Name", name],
     ["Phone", phone],
     ["Email", email],
-    ["Address", `${street}, ${coverage.matches.map((m) => `${m.suburb} VIC ${m.postcode}`).join(" / ")}`],
+    ["Address", `${street}, ${area.suburb} VIC ${area.postcode}`],
     ["Unloading / notes", notes || "—"],
   ];
 

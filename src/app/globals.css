@@ -9,7 +9,8 @@
   --color-cream: #f8f5f0;
   --color-sand: #ece6dc;
   --color-stone: #6b645c;
-  --color-gum: #77866b;
+  --color-gum: #5a6850; /* text-safe eucalyptus (AA on cream/sand) */
+  --color-gum-brand: #77866b;
   --color-gum-light: #a7b39b;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
