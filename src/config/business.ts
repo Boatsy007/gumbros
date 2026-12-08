@@ -29,6 +29,10 @@ export const business = {
   email: null as string | null,
   /** ABN — set once confirmed. Hidden while null. */
   abn: null as string | null,
+  /** Registered legal entity that trades as Gumbros Firewood (e.g. "Smith Holdings Pty Ltd"). */
+  legalName: null as string | null,
+  /** Postal address for privacy requests and draw correspondence. */
+  postalAddress: null as string | null,
   /** Social profiles — add only real, confirmed accounts. */
   social: [] as { label: string; href: string }[],
 };
@@ -109,6 +113,32 @@ export const serviceAreas: readonly ServiceArea[] = [
 ];
 
 export const approvedAreas = serviceAreas.filter((a) => a.approved);
+
+/**
+ * Gum Club monthly winter draw. Fill in the nulls before promoting the draw;
+ * the draw terms page shows "[to be confirmed]" for anything still null.
+ */
+export const draw = {
+  name: "Gum Club Winter Draw",
+  /** Winter months in which a draw is held. */
+  months: ["June", "July", "August"],
+  /** Year of the winter season the draws run in. */
+  season: 2027 as number,
+  /** e.g. "1 cubic metre of premium red gum firewood, delivered" */
+  prize: null as string | null,
+  /** Retail value of each monthly prize in AUD, incl. GST. */
+  prizeValue: null as number | null,
+  /** e.g. "the first business day of the following month at 12pm AEST" */
+  drawTiming: null as string | null,
+  /** Address where the draws are conducted. */
+  drawLocation: null as string | null,
+  /** Permit numbers, if any state permit is required. */
+  permits: null as string | null,
+  winnersPerDraw: 1,
+  minimumAge: 18,
+  /** Days a winner has to claim before a redraw. */
+  claimDays: 14,
+};
 
 /**
  * Feature availability. Anything `false` must never look like a live service:
