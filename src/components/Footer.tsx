@@ -8,7 +8,6 @@ const legal = [
   { label: "Privacy policy", href: routes.privacy },
   { label: "Terms and conditions", href: routes.terms },
   { label: "Membership terms", href: routes.membershipTerms },
-  { label: "Draw terms", href: routes.giveawayTerms },
 ];
 
 export function Footer() {

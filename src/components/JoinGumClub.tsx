@@ -90,8 +90,7 @@ export function JoinGumClub({ enabled }: { enabled: boolean }) {
         <p className="mt-6 rounded-xl bg-sand p-4 text-center font-semibold text-ink">Sign-ups open very soon.</p>
       )}
       <p className="mt-4 text-center text-xs leading-relaxed text-stone">
-        See our <Link href={routes.privacy} className="underline underline-offset-2">privacy policy</Link> and{" "}
-        <Link href={routes.giveawayTerms} className="underline underline-offset-2">draw terms</Link>.
+        See our <Link href={routes.privacy} className="underline underline-offset-2">privacy policy</Link>.
       </p>
     </form>
   );

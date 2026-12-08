@@ -83,8 +83,7 @@ export function WeeklyPlans() {
         </ul>
 
         <p className="mt-6 text-center text-sm text-stone">
-          Every weekly plan includes premium red gum, free weekly delivery, Gum Club membership and entry into the monthly
-          winter draw, subject to the promotional terms.
+          Every weekly plan includes premium red gum, free weekly delivery and Gum Club membership.
         </p>
         <GstNote className="mt-1 text-center" />
       </div>

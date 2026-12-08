@@ -34,7 +34,7 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "How we collect it",
       body: [
-        "We collect personal information directly from you: when you submit a booking request, join a weekly plan or the Gum Club, enter our winter draw, or contact us. You don't have to give us your details, but we can't take a booking or deliver firewood without them.",
+        "We collect personal information directly from you: when you submit a booking request, join a weekly plan or the Gum Club, or contact us. You don't have to give us your details, but we can't take a booking or deliver firewood without them.",
       ],
     },
     {
@@ -44,7 +44,7 @@ export const privacyPolicy: LegalDoc = {
         [
           "confirm, schedule and deliver your firewood",
           "contact you about your booking, deliveries, plan or membership",
-          "manage your Gum Club membership and run the monthly winter draw, including contacting and announcing winners as set out in the draw terms",
+          "manage your Gum Club membership and send you member deals, if you've agreed to receive them",
           "handle payments, refunds and accounting",
           "answer your questions and resolve complaints",
           "keep our website and services secure and improve them",

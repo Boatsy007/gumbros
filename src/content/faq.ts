@@ -24,7 +24,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What is included in Gum Club membership?",
-    a: `${gumClub.name} gets you members-only deals and discounts, free weekly delivery on every plan within eligible service areas, and entry into our monthly draw every month of winter, subject to the promotional terms. It's free to join. Membership is included in every weekly plan, or you can [join on its own](${gumClub.joinPath}).`,
+    a: `${gumClub.name} is our free mailing list for members-only deals and discounts on red gum firewood, plus firewood news and winter tips. Membership is included in every weekly plan, or you can [join free on its own](${gumClub.joinPath}). Unsubscribe any time.`,
   },
   {
     q: "Where do you deliver?",

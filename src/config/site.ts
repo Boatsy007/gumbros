@@ -32,7 +32,6 @@ export const routes = {
   privacy: "/legal/privacy",
   terms: "/legal/terms",
   membershipTerms: "/legal/membership-terms",
-  giveawayTerms: "/legal/giveaway-terms",
 } as const;
 
 /** Builds an order entry-point URL that pre-selects an option. */

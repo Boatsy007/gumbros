@@ -187,7 +187,7 @@ const guides: Article[] = [
             "Homes with limited storage, including units, townhouses and smaller blocks.",
             "Anyone who'd rather spread the cost across the season.",
             "People who don't want to think about firewood at all.",
-            "Families who want Gum Club perks, including members-only deals and entry into our monthly winter draw, subject to the [draw terms](/legal/giveaway-terms).",
+            "Families who want Gum Club perks, including members-only deals.",
           ],
         ],
       },

@@ -37,7 +37,7 @@ export const comparisonArticles: Article[] = [
       {
         heading: "Extras",
         body: [
-          "Every Gippsland Firewood plan includes Gum Club membership: members-only deals, {{clubDelivery}} and entry into our monthly winter draw, subject to the [draw terms](/legal/giveaway-terms). Rosedale doesn't list a regular delivery plan or membership.",
+          "Every Gippsland Firewood plan includes {{clubDelivery}} and Gum Club membership, which gets you members-only deals. Rosedale doesn't list a regular delivery plan or membership.",
         ],
       },
       {

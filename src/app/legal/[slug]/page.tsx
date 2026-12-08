@@ -4,20 +4,17 @@ import { notFound } from "next/navigation";
 import { LegalDocument } from "@/components/LegalDocument";
 import { SimplePage } from "@/components/SimplePage";
 import { features } from "@/config/business";
-import { drawTerms } from "@/content/legal/draw-terms";
 import { privacyPolicy } from "@/content/legal/privacy";
 import type { LegalDoc } from "@/content/legal/types";
 
 const written: Partial<Record<string, { doc: LegalDoc; approved: boolean }>> = {
   privacy: { doc: privacyPolicy, approved: features.legalPagesApproved },
-  "giveaway-terms": { doc: drawTerms, approved: features.giveawayTermsApproved },
 };
 
 const docs = {
   privacy: "Privacy policy",
   terms: "Terms and conditions",
   "membership-terms": "Gum Club membership terms",
-  "giveaway-terms": "Monthly winter draw terms",
 } as const;
 type Slug = keyof typeof docs;
 

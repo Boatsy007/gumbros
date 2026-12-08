@@ -32,7 +32,7 @@ export const business = {
   abn: null as string | null,
   /** Registered legal entity that trades as Gippsland Firewood (e.g. "Smith Holdings Pty Ltd"). */
   legalName: null as string | null,
-  /** Postal address for privacy requests and draw correspondence. */
+  /** Postal address for privacy requests. */
   postalAddress: null as string | null,
   /** Social profiles — add only real, confirmed accounts. */
   social: [] as { label: string; href: string }[],
@@ -43,13 +43,12 @@ export const currency = { code: "AUD", gstInclusive: true } as const;
 /** Gum Club membership. */
 export const gumClub = {
   name: "The Gum Club",
-  /** Free to join. Weekly delivery is free on every plan. */
+  /** Free-to-join mailing list for member deals. Included with every weekly plan. */
   freeToJoin: true,
   deliveryFee: 0,
   benefits: [
     "Members-only deals and discounts, sent to you first.",
-    "Free weekly delivery on every plan, within eligible service areas.",
-    "Entry into our monthly draw, every month of winter, subject to the promotional terms.",
+    "Firewood news and winter tips by email. Unsubscribe any time.",
   ],
   includedInWeeklyPlans: true,
   /** Anyone can also join on its own at /gum-club. */
@@ -78,7 +77,6 @@ export const weeklyPlanInclusions = [
   "Premium red gum firewood",
   "Free weekly delivery",
   "Gum Club membership",
-  "Entry into the monthly winter draw, subject to the promotional terms",
 ] as const;
 
 export const lowestWeeklyPrice = Math.min(...weeklyPlans.map((p) => p.weeklyPrice));
@@ -109,32 +107,6 @@ export const serviceAreas: readonly ServiceArea[] = [
 export const approvedAreas = serviceAreas.filter((a) => a.approved);
 
 /**
- * Gum Club monthly winter draw. Fill in the nulls before promoting the draw;
- * the draw terms page shows "[to be confirmed]" for anything still null.
- */
-export const draw = {
-  name: "Gum Club Winter Draw",
-  /** Winter months in which a draw is held. */
-  months: ["June", "July", "August"],
-  /** Year of the winter season the draws run in. */
-  season: 2027 as number,
-  /** e.g. "1 cubic metre of premium red gum firewood, delivered" */
-  prize: null as string | null,
-  /** Retail value of each monthly prize in AUD, incl. GST. */
-  prizeValue: null as number | null,
-  /** e.g. "the first business day of the following month at 12pm AEST" */
-  drawTiming: null as string | null,
-  /** Address where the draws are conducted. */
-  drawLocation: null as string | null,
-  /** Permit numbers, if any state permit is required. */
-  permits: null as string | null,
-  winnersPerDraw: 1,
-  minimumAge: 18,
-  /** Days a winner has to claim before a redraw. */
-  claimDays: 14,
-};
-
-/**
  * Feature availability. Anything `false` must never look like a live service:
  * its entry points lead to an honest "coming soon" page and collect no data.
  */
@@ -144,8 +116,6 @@ export const features = {
   gumClubSignup: false,
   accounts: false,
   payments: false,
-  /** Monthly giveaway terms must be approved before launch. */
-  giveawayTermsApproved: false,
   legalPagesApproved: false,
 } as const;
 

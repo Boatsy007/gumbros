@@ -114,7 +114,7 @@ export default async function TownPage({ params }: Props) {
                     <li key={b} className="flex gap-2"><Check className="mt-1 size-4 shrink-0 text-gum" aria-hidden />{b}</li>
                   ))}
                 </ul>
-                <p className="mt-4 text-sm text-stone">Included with every weekly plan. <Link href={routes.giveawayTerms} className="underline underline-offset-2">Draw terms</Link></p>
+                <p className="mt-4 text-sm text-stone">Free to join, and included with every weekly plan. <Link href={gumClub.joinPath} className="underline underline-offset-2">Join free</Link></p>
               </div>
               {nearby.length > 0 && (
                 <div className="mt-8">

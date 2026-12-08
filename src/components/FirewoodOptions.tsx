@@ -14,7 +14,7 @@ export function FirewoodOptions() {
   const points = [
     `Choose ${Math.min(...kg)} kg to ${Math.max(...kg)} kg of red gum a week.`,
     "Free delivery, every week, on a regular schedule.",
-    "Gum Club membership included, with member deals and our winter draw.",
+    "Gum Club membership included, with members-only deals.",
   ];
 
   return (

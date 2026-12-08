@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Photo } from "./Photo";
 import { Check } from "lucide-react";
 import { gumClub } from "@/config/business";
-import { routes } from "@/config/site";
 
 export function GumClub() {
   return (
@@ -38,9 +37,6 @@ export function GumClub() {
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link href={gumClub.joinPath} className="btn-primary">
                 Join free
-              </Link>
-              <Link href={routes.giveawayTerms} className="text-sm text-cream/65 transition-colors hover:text-cream">
-                Draw terms
               </Link>
             </div>
           </div>
