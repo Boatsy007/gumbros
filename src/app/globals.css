@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ember: #d94b08;
+  --color-ember-action: #cc4607; /* AA-compliant for white button text */
+  --color-ember-deep: #b03c05;
+  --color-charcoal: #191919;
+  --color-ink: #2a2622;
+  --color-cream: #f8f5f0;
+  --color-sand: #ece6dc;
+  --color-stone: #6b645c;
+  --color-gum: #77866b;
+  --color-gum-light: #a7b39b;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.035em;
+  --text-headline: clamp(2.25rem, 1.5rem + 3.2vw, 4.5rem);
+  --text-headline--line-height: 1;
+  --text-headline--letter-spacing: -0.03em;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream text-charcoal antialiased;
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    @apply bg-ember text-white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+}
+@utility section-y {
+  @apply py-16 sm:py-20 lg:py-28;
+}
+@utility eyebrow {
+  @apply text-[0.8125rem] font-semibold tracking-[0.14em] uppercase;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 ease-out-soft active:scale-[0.98];
+}
+@utility btn-primary {
+  @apply btn bg-ember-action text-white hover:bg-ember-deep;
+}
+@utility btn-dark {
+  @apply btn bg-charcoal text-cream hover:bg-black;
+}
+@utility btn-outline {
+  @apply btn border border-charcoal/20 bg-transparent text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-cream;
+}
+
+/* Subtle scroll-linked reveal — CSS only, no JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+  .hero-in {
+    animation: hero-in 900ms var(--ease-out-soft) both;
+  }
+  .hero-in-delay {
+    animation: hero-in 900ms 120ms var(--ease-out-soft) both;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* FAQ disclosure marker */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
