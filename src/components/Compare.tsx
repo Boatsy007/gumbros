@@ -14,16 +14,16 @@ export function Compare() {
           id="compare-heading"
           eyebrow="How we compare"
           title="Same wood. Way less mucking around."
-          intro="Red gum by the metre or by the week, with every price published. Here's how we stack up against other local suppliers, using what they publish."
+          intro="Red gum by the metre or by the week, with every price published. Here's how we stack up against another local supplier, using the prices they publish."
         />
         <div className="reveal mt-10">
-          <ComparisonTable compact only={["rosedale-firewood", "aaa-firewood"]} />
+          <ComparisonTable compact />
         </div>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-sm text-stone">
-            Other suppliers&rsquo; details are from their published pages, checked {fmt.format(new Date(checkedOn))}, and may change. Confirm with them before ordering.
+            Rosedale Firewood&rsquo;s details are from their published pages, checked {fmt.format(new Date(checkedOn))}, and may change. Confirm with them before ordering.
           </p>
-          <Link href="/blog/firewood-suppliers-central-gippsland-compared" className="inline-flex shrink-0 items-center gap-2 font-semibold text-ember-deep">
+          <Link href="/blog/gumbros-vs-rosedale-firewood" className="inline-flex shrink-0 items-center gap-2 font-semibold text-ember-deep">
             Full comparison and sources <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
