@@ -22,10 +22,10 @@ export const privacyPolicy: LegalDoc = {
         "We only collect what we need to deliver your firewood and run your account. This may include:",
         [
           "your name, mobile number and email address",
-          "your delivery address and any unloading instructions you give us (for example, where to drop the wood or a note about your dog)",
-          "what you've ordered, your plan and Gum Club membership, and your delivery history",
+          "your delivery address and any access instructions you give us (for example, where to drop the wood or a note about your dog)",
+          "what you've ordered, any winter subscription, your Gum Club membership, and your delivery history",
           "messages you send us",
-          "payment details, once online payments are available. These are handled by our payment provider and we don't store full card numbers.",
+          "payment status and references from our payment provider, Stripe. Your card details are entered directly with Stripe and we never see or store them.",
         ],
         "When you visit our website, our hosting provider automatically records technical information such as your IP address, browser type and the pages requested. We use this to keep the site secure and working. We don't use advertising or analytics cookies.",
         "The delivery-area checker on our homepage runs in your browser. What you type there is not sent to us or stored.",
@@ -34,7 +34,7 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "How we collect it",
       body: [
-        "We collect personal information directly from you: when you submit a booking request, sign up for a plan or the Gum Club, or contact us. You don't have to give us your details, but we can't take a booking or deliver firewood without them.",
+        "We collect personal information directly from you: when you place an order, set up a winter subscription, join the Gum Club, or contact us. You don't have to give us your details, but we can't take an order or deliver firewood without them.",
       ],
     },
     {
@@ -43,7 +43,7 @@ export const privacyPolicy: LegalDoc = {
         "We use your personal information to:",
         [
           "confirm, schedule and deliver your firewood",
-          "contact you about your booking, deliveries, plan or membership",
+          "contact you about your order, deliveries, subscription or membership",
           "manage your Gum Club membership and send you member deals, if you've agreed to receive them",
           "handle payments, refunds and accounting",
           "answer your questions and resolve complaints",
@@ -59,7 +59,7 @@ export const privacyPolicy: LegalDoc = {
         "We share personal information only when we need to, with:",
         [
           "our delivery staff and contractors, so they can deliver your order",
-          "service providers who help us run the business, including website hosting (Vercel), email delivery (Resend), and, once available, payment processing",
+          "service providers who help us run the business, including website hosting (Vercel), email delivery (Resend), order storage (our database provider) and payment processing (Stripe)",
           "professional advisers such as our accountant or lawyer",
           "government agencies or others where the law requires or permits it",
         ],

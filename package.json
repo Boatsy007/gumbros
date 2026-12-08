@@ -9,14 +9,17 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check:assets": "node scripts/check-assets.mjs"
+    "check:assets": "node scripts/check-assets.mjs",
+    "test": "node --conditions=react-server --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "lucide-react": "^1.88.0",
     "next": "^16.5.1",
+    "postgres": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "stripe": "^23.2.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -26,6 +29,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   }
 }

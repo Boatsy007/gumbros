@@ -4,7 +4,7 @@ import { allowIndexing, siteUrl } from "@/config/site";
 export default function robots(): MetadataRoute.Robots {
   if (!allowIndexing) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/book", "/account"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/order", "/account", "/admin", "/api"] },
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

@@ -1,14 +1,15 @@
 import Link from "next/link";
-import { CalendarCheck, Truck, XCircle } from "lucide-react";
-import { season } from "@/config/business";
+import { CalendarCheck, Tag, Truck } from "lucide-react";
+import { earlyBird, season } from "@/config/business";
 import { orderHref } from "@/config/site";
 
 export function FinalCta() {
   const reasons = [
-    { icon: CalendarCheck, title: `Guaranteed from ${season.firstDeliveriesShort}`, body: `Sign up now and your deliveries are locked in from ${season.firstDeliveries}, before the cold hits.` },
-    { icon: Truck, title: "Limited delivery spots", body: "Each delivery run only fits so many homes. Spots go to whoever signs up first." },
-    { icon: XCircle, title: "Cancel anytime", body: "No lock-in contracts. If your plans change, so can ours." },
+    { icon: Truck, title: "Free delivery", body: "Every order, every delivery, anywhere in our delivery areas. No hidden fees." },
+    { icon: Tag, title: earlyBird.enabled ? "Early bird: save $50" : "Better value in bulk", body: earlyBird.enabled ? `$50 off any one-off order, for our first ${earlyBird.cap} early bird orders.` : "Save on 2 and 3 cubic metre orders." },
+    { icon: CalendarCheck, title: "One-off or monthly", body: `Buy once, or get a delivery every month from ${season.firstDeliveries} to ${season.lastDeliveries}.` },
   ];
+
   return (
     <section aria-labelledby="final-cta-heading" className="bg-ember text-white">
       <div className="container-x py-16 sm:py-24">
@@ -16,11 +17,11 @@ export function FinalCta() {
           <div>
             <p className="eyebrow text-white/80">{season.name}</p>
             <h2 id="final-cta-heading" className="reveal mt-4 max-w-4xl text-display font-extrabold text-balance [font-stretch:92%]">
-              Winter&rsquo;s coming. Lock in your wood.
+              Get winter sorted.
             </h2>
           </div>
           <Link href={orderHref()} className="btn min-h-14 shrink-0 bg-charcoal px-9 text-base text-cream hover:bg-black">
-            Sign up now
+            Order Your Firewood
           </Link>
         </div>
         <ul className="mt-12 grid gap-6 border-t border-white/25 pt-10 sm:grid-cols-3 sm:gap-10">

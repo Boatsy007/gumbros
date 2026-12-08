@@ -82,8 +82,8 @@ export default async function ArticlePage({ params }: Props) {
             )}
             <div className="mt-14 rounded-2xl bg-charcoal p-8 text-cream">
               <p className="text-2xl font-bold tracking-tight">Ready when you are.</p>
-              <p className="mt-2 text-cream/70">Premium red gum, delivered across Central Gippsland. See your price before you confirm.</p>
-              <Link href={routes.book} className="btn-primary mt-6">Sign up now</Link>
+              <p className="mt-2 text-cream/70">Premium red gum, delivered across Central Gippsland. Free delivery, and you see the full price before you pay.</p>
+              <Link href={routes.order} className="btn-primary mt-6">Order Your Firewood</Link>
             </div>
             {others.length > 0 && (
               <nav aria-label="More guides" className="mt-14">

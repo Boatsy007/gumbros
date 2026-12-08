@@ -16,30 +16,25 @@
       "describe": "Real photo of a delivered load of split red gum firewood (e.g. a loose cubic metre tipped on a driveway or in a trailer). Landscape 3:2.",
       "required": false
     },
-    "planLightHeat": {
-      "path": "public/images/plans/light-heat.jpg",
-      "describe": "Real photo of ~75 kg of split red gum. Same set, lighting, angle and background as the other three plan photos. 4:3.",
-      "required": false
-    },
-    "planToastyHome": {
-      "path": "public/images/plans/toasty-home.jpg",
-      "describe": "Real photo of ~150 kg of split red gum, matching set. 4:3.",
-      "required": false
-    },
-    "planFullGum": {
-      "path": "public/images/plans/full-gum.jpg",
-      "describe": "Real photo of ~200 kg of split red gum, matching set. 4:3.",
-      "required": false
-    },
-    "planAbsoluteUnit": {
-      "path": "public/images/plans/absolute-unit.jpg",
-      "describe": "Real photo of ~300 kg of split red gum, matching set. 4:3.",
-      "required": false
-    },
     "gumClub": {
       "path": "public/images/gum-club.jpg",
       "describe": "Fireside photo for the Gum Club section. Currently a crop of the supplied hero photo (wood heater + stacked red gum); replace with a dedicated higher-resolution photo when available.",
       "required": true
+    },
+    "product1m3": {
+      "path": "public/images/products/1m3.jpg",
+      "describe": "Real photo of 1 cubic metre of the actual red gum product (4:3). Shown on the pricing card only once supplied.",
+      "required": false
+    },
+    "product2m3": {
+      "path": "public/images/products/2m3.jpg",
+      "describe": "Real photo of 2 cubic metres of the actual red gum product (4:3). Shown on the pricing card only once supplied.",
+      "required": false
+    },
+    "product3m3": {
+      "path": "public/images/products/3m3.jpg",
+      "describe": "Real photo of 3 cubic metres of the actual red gum product (4:3). Shown on the pricing card only once supplied.",
+      "required": false
     }
   }
 }

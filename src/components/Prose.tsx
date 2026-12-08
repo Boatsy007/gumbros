@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { formatPrice, gumClub, lowestPrice, weeklyPlans } from "@/config/business";
+import { formatPrice, lowestPrice, products, subscription, subscriptionTotal } from "@/config/business";
 
 /** Price tokens resolved from central config, so articles never go stale. */
+const one = products[0]!;
 const tokens: Record<string, string> = {
   lowestPrice: formatPrice(lowestPrice),
-  clubDelivery: gumClub.deliveryFee === 0 ? "free delivery" : `${formatPrice(gumClub.deliveryFee)} delivery`,
-  lightKg: String(Math.min(...weeklyPlans.map((p) => p.kg))),
-  maxKg: String(Math.max(...weeklyPlans.map((p) => p.kg))),
+  subPrice: formatPrice(one.subscriptionPrice),
+  subSeason: formatPrice(subscriptionTotal(one)),
 };
-const planList = weeklyPlans.map((p) => `${p.name}: ${p.kg} kg per delivery for ${formatPrice(p.price)}. ${p.tagline}`);
+/** "{{planList}}": every product with its one-off and subscription price. */
+const planList = products.map(
+  (p) =>
+    `${p.name}: ${formatPrice(p.price)} one-off, or ${formatPrice(p.subscriptionPrice)} a month on the winter subscription (${subscription.deliveries} deliveries, ${formatPrice(subscriptionTotal(p))} for the season). Free delivery either way.`,
+);
 
 export const fill = (s: string) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => tokens[k] ?? `{{${k}}}`);
 

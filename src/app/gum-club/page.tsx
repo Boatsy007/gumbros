@@ -6,7 +6,7 @@ import { JoinGumClub } from "@/components/JoinGumClub";
 import { PageShell } from "@/components/PageShell";
 import { Photo } from "@/components/Photo";
 import { business, gumClub } from "@/config/business";
-import { bookingEnabled } from "@/lib/booking-config";
+import { bookingEnabled } from "@/lib/server/config";
 
 export const metadata: Metadata = {
   title: `Join ${gumClub.name} Free: Members-Only Firewood Deals`,
@@ -37,8 +37,8 @@ export default function GumClubPage() {
               ))}
             </ul>
             <p className="mt-8 text-cream/75">
-              <strong className="font-semibold text-cream">Signed up for a plan?</strong> You&rsquo;re already a member. It&rsquo;s included at no extra cost.{" "}
-              <Link href="/#plans" className="font-semibold text-cream underline underline-offset-4">See the plans</Link>
+              <strong className="font-semibold text-cream">You don&rsquo;t need to be a member to order.</strong> Delivery is free for everyone.{" "}
+              <Link href="/#pricing" className="font-semibold text-cream underline underline-offset-4">See firewood prices</Link>
             </p>
             <div className="relative mt-10 hidden aspect-[16/10] overflow-hidden rounded-2xl lg:block">
               <Photo tone="dark" src="/images/gum-club.jpg" alt="A wood heater glowing with red gum, firewood stacked beneath it." sizes="600px" className="object-cover" />

@@ -42,8 +42,8 @@ export function GumClub() {
           </div>
 
           <p className="mt-6 text-lg leading-relaxed text-cream/75">
-            <strong className="font-semibold text-cream">Signed up for a plan?</strong> You&rsquo;re already in. Membership is
-            included in every plan at no extra cost.
+            <strong className="font-semibold text-cream">Free to join, and optional.</strong> You don&rsquo;t need to be a member to
+            order, and delivery is free for everyone.
           </p>
         </div>
       </div>

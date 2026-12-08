@@ -7,7 +7,7 @@ import { fill } from "@/components/Prose";
 import { formatPrice, lowestPrice, serviceAreas } from "@/config/business";
 import { towns } from "@/content/towns";
 
-const description = `Red gum firewood delivery across Central Gippsland: ${towns.map((t) => t.suburb).join(", ")}. Red gum delivered weekly, fortnightly or monthly from ${formatPrice(lowestPrice)} a delivery, with free delivery from April 2027.`;
+const description = `Red gum firewood delivery across Central Gippsland: ${towns.map((t) => t.suburb).join(", ")}. Red gum from ${formatPrice(lowestPrice)} a cubic metre with free delivery, one-off or monthly through winter.`;
 
 export const metadata: Metadata = {
   title: "Firewood Delivery Areas in Central Gippsland",
@@ -23,7 +23,7 @@ export default function DeliveryIndex() {
           <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Firewood delivery", href: "/firewood-delivery" }]} />
           <h1 className="mt-10 max-w-4xl text-headline font-extrabold text-balance [font-stretch:92%]">Firewood delivery across Central Gippsland.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone">
-            Based in Cowwarr, we deliver premium seasoned red gum to the towns below. Plans start from {formatPrice(lowestPrice)} a delivery, weekly, fortnightly or monthly, with free delivery and guaranteed deliveries from April 2027. All prices AUD, including GST.
+            Based in Cowwarr, we deliver premium seasoned red gum to the towns below. Red gum starts from {formatPrice(lowestPrice)} a cubic metre, with free delivery to every town listed. Order once, or monthly from April to August 2027. All prices AUD, including GST.
           </p>
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {towns.map((t) => (

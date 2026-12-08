@@ -21,51 +21,6 @@ import { comparisonArticles } from "./blog-compare";
 
 const guides: Article[] = [
   {
-    slug: "why-we-sell-firewood-by-weight",
-    title: "Why we sell firewood by the kilo, not the cubic metre",
-    description:
-      "Firewood is usually sold by the loose or stacked cubic metre, which makes prices hard to compare. Here's why Gippsland Firewood sells red gum by weight instead.",
-    published: "2026-12-08",
-    readMinutes: 3,
-    intro: [
-      "Shop around for firewood and you'll see prices per \"cubic metre\", per \"load\", per \"trailer\" or per \"bag\". They're hard to compare because a cubic metre of firewood isn't a fixed amount of wood. That's why we sell our red gum by weight.",
-    ],
-    sections: [
-      {
-        heading: "Loose vs stacked cubic metres",
-        body: [
-          "A cubic metre is a volume: one metre long, one metre wide and one metre high. Firewood can fill that space in two very different ways.",
-          [
-            "Loose (or thrown) cubic metre: split wood tipped into the space as it falls, with plenty of air gaps between pieces.",
-            "Stacked cubic metre: wood neatly stacked, so the pieces sit closer together and there's less air.",
-          ],
-          "Because of those air gaps, a loose cubic metre holds noticeably less timber than a stacked one. And how a load is tipped, split and measured can change how much wood you actually get.",
-        ],
-      },
-      {
-        heading: "Why weight is clearer",
-        body: [
-          "A kilogram is a kilogram. When you buy by weight, you know exactly how much wood you're paying for, and you can compare one delivery to the next.",
-          "Our [plans](/#plans) deliver a set weight of premium seasoned red gum weekly, fortnightly or monthly, from {{lightKg}} kg to {{maxKg}} kg, starting at {{lowestPrice}} a delivery including GST:",
-          "{{planList}}",
-        ],
-      },
-      {
-        heading: "What to check when comparing firewood",
-        body: [
-          [
-            "Is it priced by weight, loose cubic metre or stacked cubic metre?",
-            "Which species is it? Dense hardwoods like red gum burn very differently to lighter timbers.",
-            "Is it seasoned (dried) or green?",
-            "Is delivery included?",
-            "Are prices shown including GST?",
-          ],
-          "Ready to sort your winter? [Sign up for winter](/book) in a couple of minutes.",
-        ],
-      },
-    ],
-  },
-  {
     slug: "how-much-firewood-do-i-need",
     title: "How much firewood do I need for winter?",
     description:
@@ -95,12 +50,11 @@ const guides: Article[] = [
         ],
       },
       {
-        heading: "Matching a regular plan to your home",
+        heading: "Ordering the right amount",
         body: [
-          "Our plans give you a set amount of red gum on a regular schedule, weekly, fortnightly or monthly, so you can choose the size that matches how you use your fire:",
+          "We sell premium seasoned red gum by the cubic metre, as a one-off order or as a monthly winter subscription (one delivery a month, April to August):",
           "{{planList}}",
-          "Every plan includes free delivery and Gum Club membership. Start with the plan that sounds closest, and move up or down once you know how quickly you burn through it.",
-          "Wondering why we sell by weight? Here's [why we sell firewood by the kilo](/blog/why-we-sell-firewood-by-weight).",
+          "Every order includes free delivery. If you're unsure, start with a one-off order, see how long it lasts, then top up or switch to monthly deliveries for the rest of winter.",
         ],
       },
     ],
@@ -146,20 +100,20 @@ const guides: Article[] = [
       {
         heading: "Short on space?",
         body: [
-          "If you don't have room for a big woodpile, a [firewood plan](/#plans) is the answer: a smaller, manageable amount of red gum arrives on a regular schedule, so you only need to store one delivery's worth at a time.",
+          "If you don't have room for a big woodpile, the [monthly winter subscription](/#subscriptions) is the answer: a smaller amount of red gum arrives once a month from April to August, so you only need to store a month's worth at a time.",
         ],
       },
     ],
   },
   {
     slug: "firewood-subscription-vs-bulk-load",
-    title: "Firewood subscription or one big load? Why we deliver on a schedule",
+    title: "Monthly winter firewood or one big load? How to choose",
     description:
-      "Buying a big load of firewood before winter means storage, stacking and guesswork. Here's how a red gum subscription compares, and who it suits.",
+      "Buying a big load of firewood before winter means storage, stacking and guesswork. Here's how a monthly winter subscription compares, and who each suits.",
     published: "2026-12-08",
     readMinutes: 4,
     intro: [
-      "The traditional way to buy firewood is one big load before winter. It works, but it comes with a woodpile, a weekend of stacking and a guess about how much you'll need. We built Gippsland Firewood around a different idea: a set amount of red gum, delivered weekly, fortnightly or monthly.",
+      "The traditional way to buy firewood is one big load before winter. It works, but it comes with a woodpile, a weekend of stacking and a guess about how much you'll need. We offer both: one-off orders by the cubic metre, or a monthly winter subscription that delivers red gum once a month from April to August.",
     ],
     sections: [
       {
@@ -176,7 +130,7 @@ const guides: Article[] = [
       {
         heading: "How a firewood subscription works",
         body: [
-          "Choose a plan by weight and we deliver that much premium seasoned red gum weekly, fortnightly or monthly. Plans start at {{lowestPrice}} a delivery, and every plan includes free delivery and Gum Club membership.",
+          "Choose 1, 2 or 3 cubic metres and we deliver that much premium seasoned red gum once a month in April, May, June, July and August: five deliveries in total. Each delivery costs $30 less than our one-off price, and delivery is always free. It's a winter subscription, not a forever one: it ends after August and never renews without your OK.",
           "{{planList}}",
         ],
       },
@@ -187,14 +141,13 @@ const guides: Article[] = [
             "Homes with limited storage, including units, townhouses and smaller blocks.",
             "Anyone who'd rather spread the cost across the season.",
             "People who don't want to think about firewood at all.",
-            "Families who want Gum Club perks, including members-only deals.",
           ],
         ],
       },
       {
         heading: "The bottom line",
         body: [
-          "A subscription means you only ever store one delivery's worth of wood, you never run out, and you know exactly what each delivery costs. [Booking takes a couple of minutes](/book), and you'll see your price before you confirm.",
+          "If you have the room and want it done in one go, a one-off order of 2 or 3 cubic metres is great value. If space is tight or you'd rather spread the cost, the monthly winter subscription saves $150 across the season compared with buying the same wood one-off. Either way, [ordering takes a couple of minutes](/order) and you see the full price, including GST and free delivery, before you pay.",
         ],
       },
     ],

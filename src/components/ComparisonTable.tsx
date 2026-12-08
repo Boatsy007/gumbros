@@ -1,22 +1,22 @@
-import { business, formatPrice, lowestPrice, approvedAreas, weeklyPlans } from "@/config/business";
+import { business, formatPrice, approvedAreas, products } from "@/config/business";
 import { competitors, type Competitor } from "@/content/competitors";
 
 const np = "Not published";
 const ours = {
   name: business.name,
   base: business.baseTown,
-  smallestRedGumDelivery: `${Math.min(...weeklyPlans.map((p) => p.kg))} kg per delivery`,
-  redGumPrice: `From ${formatPrice(lowestPrice)} a delivery, including GST`,
-  delivery: "Free, every delivery.",
-  weeklyPlans: `Subscription, weekly, fortnightly or monthly: ${Math.min(...weeklyPlans.map((p) => p.kg))}–${Math.max(...weeklyPlans.map((p) => p.kg))} kg of red gum per delivery`,
-  onlineOrdering: "Yes, book online and see your price first",
+  smallestRedGumDelivery: "1 cubic metre",
+  redGumPrice: `${products.map((p) => `${formatPrice(p.price)} for ${p.m3} m³`).join(", ")}, including GST`,
+  delivery: "Free within our delivery areas. No hidden fees.",
+  howYouBuy: "By the cubic metre: one-off, or monthly April to August on the winter subscription",
+  onlineOrdering: "Yes, order and pay securely online",
   areas: `${approvedAreas.length} Central Gippsland towns`,
 };
 
 type Row = { label: string; key: keyof typeof ours & keyof Competitor };
 const rows: Row[] = [
   { label: "Based in", key: "base" },
-  { label: "How you buy", key: "weeklyPlans" },
+  { label: "How you buy", key: "howYouBuy" },
   { label: "Red gum price", key: "redGumPrice" },
   { label: "Smallest red gum delivery", key: "smallestRedGumDelivery" },
   { label: "Delivery cost", key: "delivery" },

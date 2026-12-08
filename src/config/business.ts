@@ -2,13 +2,12 @@
  * Gippsland Firewood central configuration.
  *
  * Every business fact, price and availability flag on the site comes from here.
- * Change values here only — never hardcode prices or coverage in components.
+ * Change values here only. Never hardcode prices or coverage in components.
  *
- * All prices are Australian dollars (AUD), GST inclusive.
- * Gippsland Firewood sells red gum subscriptions only (no one-off loads):
- * a plan sets the amount and price per delivery; the customer picks how often.
+ * All prices are Australian dollars (AUD), GST inclusive, with free delivery
+ * to approved service areas. Red gum is sold by the cubic metre (m³):
+ * as a one-off order, or as a five-month Winter 2027 monthly subscription.
  */
-
 export const business = {
   name: "Gippsland Firewood",
   shortName: "Gippsland Firewood",
@@ -39,77 +38,100 @@ export const business = {
   social: [] as { label: string; href: string }[],
 };
 
-export const currency = { code: "AUD", gstInclusive: true } as const;
+export const currency = { code: "AUD", gstInclusive: true, gstRate: 0.1 } as const;
 
-/** Gum Club membership. */
+/** Gum Club: a free mailing list for members-only deals. Benefits unchanged pending owner review. */
 export const gumClub = {
   name: "The Gum Club",
-  /** Free-to-join mailing list for member deals. Included with every plan. */
   freeToJoin: true,
-  deliveryFee: 0,
   benefits: [
     "Members-only deals and discounts, sent to you first.",
     "Firewood news and winter tips by email. Unsubscribe any time.",
   ],
-  includedInWeeklyPlans: true,
-  /** Anyone can also join on its own at /gum-club. */
   joinPath: "/gum-club",
 } as const;
 
-export type Plan = {
-  id: string;
+export type Product = {
+  id: "1m3" | "2m3" | "3m3";
+  /** Cubic metres of red gum per delivery. */
+  m3: 1 | 2 | 3;
   name: string;
-  /** Kilograms of red gum per delivery (multiples of the 75 kg bag). */
-  kg: number;
-  /** Price per delivery, AUD incl. GST. */
+  /** Standard one-off price, AUD incl. GST and delivery. */
   price: number;
-  tagline: string;
-  /** Real photograph of this plan's quantity (see assets.manifest.json). */
+  /** Price per monthly delivery on the winter subscription. */
+  subscriptionPrice: number;
+  /** One-off price during the early bird promotion. */
+  earlyBirdPrice: number;
+  /** Real photograph of this quantity, shown only once supplied (see assets.manifest.json). */
   image: string;
 };
 
-/** Subscription plans. Price is per delivery and includes delivery and Gum Club membership. */
-export const weeklyPlans: readonly Plan[] = [
-  { id: "light-heat", name: "Light Heat", kg: 75, price: 67, tagline: "Cosy nights and weekend fires.", image: "/images/plans/light-heat.jpg" },
-  { id: "toasty-home", name: "Toasty Home", kg: 150, price: 107, tagline: "The everyday winter warmer.", image: "/images/plans/toasty-home.jpg" },
-  { id: "full-gum", name: "Full Gum", kg: 225, price: 137, tagline: "For homes that live by the fire.", image: "/images/plans/full-gum.jpg" },
-  { id: "absolute-unit", name: "Absolute Unit", kg: 300, price: 177, tagline: "For absolute units. You know who you are.", image: "/images/plans/absolute-unit.jpg" },
+/** Red gum by the cubic metre. Savings are always derived, never typed in. */
+export const products: readonly Product[] = [
+  { id: "1m3", m3: 1, name: "1 Cubic Metre", price: 297, subscriptionPrice: 267, earlyBirdPrice: 247, image: "/images/products/1m3.jpg" },
+  { id: "2m3", m3: 2, name: "2 Cubic Metres", price: 547, subscriptionPrice: 517, earlyBirdPrice: 497, image: "/images/products/2m3.jpg" },
+  { id: "3m3", m3: 3, name: "3 Cubic Metres", price: 777, subscriptionPrice: 747, earlyBirdPrice: 727, image: "/images/products/3m3.jpg" },
 ];
-/** Alias: plans are no longer weekly-only. */
-export const plans = weeklyPlans;
+export type ProductId = Product["id"];
+export const unitPrice = products[0]!.price;
+/** Saving vs buying the same number of single cubic metres. */
+export const bulkSaving = (p: Product) => p.m3 * unitPrice - p.price;
+export const lowestPrice = Math.min(...products.map((p) => p.price));
 
-/** How often a customer can have their plan delivered. */
-export const frequencies = [
-  { id: "weekly", label: "Weekly", every: "week", adverb: "every week" },
-  { id: "fortnightly", label: "Fortnightly", every: "fortnight", adverb: "every fortnight" },
-  { id: "monthly", label: "Monthly", every: "month", adverb: "every month" },
+/** Delivery months for Winter 2027 (one-off orders choose one; subscriptions get all five). */
+export const deliveryPeriods = [
+  { id: "2027-04", label: "April 2027" },
+  { id: "2027-05", label: "May 2027" },
+  { id: "2027-06", label: "June 2027" },
+  { id: "2027-07", label: "July 2027" },
+  { id: "2027-08", label: "August 2027" },
 ] as const;
-export type FrequencyId = (typeof frequencies)[number]["id"];
-export const defaultFrequency: FrequencyId = "weekly";
+export type DeliveryPeriodId = (typeof deliveryPeriods)[number]["id"];
 
-/** Winter season sign-ups. Update each year. */
+/** Five-month winter subscription: one delivery a month, April to August 2027. Never renews automatically. */
+export const subscription = {
+  name: "Monthly Winter Subscription",
+  season: "Winter 2027",
+  months: deliveryPeriods.map((d) => d.id),
+  deliveries: deliveryPeriods.length,
+  firstMonth: "April 2027",
+  lastMonth: "August 2027",
+  autoRenews: false,
+  /**
+   * DRAFT payment schedule, awaiting owner approval (docs/subscription-terms-draft.md).
+   * Card saved at sign-up, nothing charged until 1 April 2027, then one charge a month
+   * for five months; the subscription is set to end after the fifth charge.
+   */
+  firstChargeAt: "2027-04-01T00:00:00+11:00",
+  endsAt: "2027-08-02T00:00:00+10:00",
+  /** Sign-ups close before the first charge so every subscriber gets all five deliveries. */
+  signupClosesAt: "2027-03-29T00:00:00+11:00",
+} as const;
+export const subscriptionDiscount = (p: Product) => p.price - p.subscriptionPrice;
+export const subscriptionTotal = (p: Product) => p.subscriptionPrice * subscription.deliveries;
+export const subscriptionSeasonSaving = (p: Product) => subscriptionDiscount(p) * subscription.deliveries;
+
+/**
+ * Winter 2027 early bird. One-off orders only; not combinable with the subscription.
+ * The cap counts successfully paid orders (plus checkouts in progress, which hold
+ * a place for at most 35 minutes). It's enforced on the server, so it closes itself.
+ */
+export const earlyBird = {
+  enabled: true,
+  name: "Winter 2027 Early Bird",
+  cap: 100,
+  headline: "Get winter sorted. Save $50.",
+  copy: "Order your winter firewood early and save $50 on any one-off delivery. Limited to our first 100 early bird orders.",
+  bar: "Winter 2027 early bird sale: save $50 on your firewood. First 100 orders only.",
+} as const;
+export const earlyBirdSaving = (p: Product) => p.price - p.earlyBirdPrice;
+
+/** Season dates. Update each year. */
 export const season = {
   name: "Winter 2027",
-  /** First deliveries of the season. */
   firstDeliveries: "April 2027",
-  firstDeliveriesShort: "April",
-  /** Subscribers can cancel at any time. */
-  cancelAnytime: true,
-  /**
-   * Delivery capacity is genuinely limited by truck runs. Keep this wording truthful:
-   * never show invented counts, countdowns or "only X left" unless they are real.
-   */
-  limitedSpotsNote: "Delivery spots are limited. Each delivery run only fits so many homes, so spots go to whoever signs up first.",
+  lastDeliveries: "August 2027",
 };
-
-export const weeklyPlanInclusions = [
-  "Premium red gum firewood",
-  "Free delivery, every delivery",
-  "Gum Club membership",
-  "Cancel anytime",
-] as const;
-
-export const lowestPrice = Math.min(...weeklyPlans.map((p) => p.price));
 
 export type ServiceArea = {
   suburb: string;
@@ -141,12 +163,14 @@ export const approvedAreas = serviceAreas.filter((a) => a.approved);
  * its entry points lead to an honest "coming soon" page and collect no data.
  */
 export const features = {
-  onlineOrdering: false,
-  subscriptions: false,
-  gumClubSignup: false,
   accounts: false,
-  payments: false,
   legalPagesApproved: false,
+  /**
+   * Subscription payment and cancellation terms are a draft awaiting owner approval
+   * (docs/subscription-terms-draft.md). While false, subscription checkout runs only
+   * with Stripe test keys and never with live keys.
+   */
+  subscriptionTermsApproved: false,
 } as const;
 
 export const formatPrice = (amount: number) =>

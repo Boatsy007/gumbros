@@ -19,7 +19,10 @@ const nextConfig: NextConfig = {
     qualities: [75, 85, 90],
   },
   async redirects() {
-    return [{ source: "/order", destination: "/book", permanent: false }];
+    return [
+      { source: "/book", destination: "/order", permanent: false },
+      { source: "/blog/why-we-sell-firewood-by-weight", destination: "/blog", permanent: true },
+    ];
   },
   async headers() {
     return [
@@ -40,7 +43,7 @@ const nextConfig: NextConfig = {
               "frame-src https://vercel.live",
               "frame-ancestors 'none'",
               "base-uri 'self'",
-              "form-action 'self'",
+              "form-action 'self' https://checkout.stripe.com",
               "object-src 'none'",
             ].join("; "),
           },

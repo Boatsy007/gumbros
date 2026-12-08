@@ -1,7 +1,7 @@
 "use server";
 
 import { gumClub } from "@/config/business";
-import { bookingEmail, bookingEnabled } from "@/lib/booking-config";
+import { bookingEmail, bookingEnabled } from "@/lib/server/config";
 import { findBookableSuburb } from "@/lib/coverage";
 import { clean, emailTable, looksLikeBot, rateLimited, validEmail, validPhone } from "@/lib/form-utils";
 

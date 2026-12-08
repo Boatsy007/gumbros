@@ -9,7 +9,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
 import { StructuredData } from "@/components/StructuredData";
-import { WeeklyPlans } from "@/components/WeeklyPlans";
+import { Pricing } from "@/components/Pricing";
 import { MobileBookBar } from "@/components/MobileBookBar";
 import { TrustStrip } from "@/components/TrustStrip";
 
@@ -21,7 +21,7 @@ export default function HomePage() {
         <Hero />
         <TrustStrip />
         <FirewoodOptions />
-        <WeeklyPlans />
+        <Pricing />
         <GumClub />
         <HowItWorks />
         <DeliveryAreas />

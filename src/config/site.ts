@@ -18,14 +18,15 @@ export const allowIndexing =
 
 export const nav = [
   { label: "Firewood", href: "/#firewood" },
-  { label: "Plans", href: "/#plans" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Subscriptions", href: "/#subscriptions" },
   { label: "Gum Club", href: "/gum-club" },
   { label: "Delivery Areas", href: "/#delivery" },
   { label: "FAQs", href: "/#faq" },
 ] as const;
 
 export const routes = {
-  book: "/book",
+  order: "/order",
   blog: "/blog",
   delivery: "/firewood-delivery",
   account: "/account",
@@ -34,6 +35,11 @@ export const routes = {
   membershipTerms: "/legal/membership-terms",
 } as const;
 
-/** Builds an order entry-point URL that pre-selects an option. */
-export const orderHref = (selection?: string) =>
-  selection ? `${routes.book}?select=${encodeURIComponent(selection)}` : routes.book;
+/** Builds an order URL that pre-selects a quantity and purchase type. */
+export const orderHref = (product?: string, purchase?: "one-off" | "subscription") => {
+  const q = new URLSearchParams();
+  if (product) q.set("product", product);
+  if (purchase) q.set("purchase", purchase);
+  const qs = q.toString();
+  return qs ? `${routes.order}?${qs}` : routes.order;
+};

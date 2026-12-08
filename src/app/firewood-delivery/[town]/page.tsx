@@ -6,8 +6,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
 import { ProseBlock, RichText, fill } from "@/components/Prose";
-import { business, formatPrice, gumClub, serviceAreas, weeklyPlans } from "@/config/business";
-import { routes, siteUrl } from "@/config/site";
+import { business, formatPrice, gumClub, products, serviceAreas } from "@/config/business";
+import { orderHref, siteUrl } from "@/config/site";
 import { townBySlug, towns } from "@/content/towns";
 
 export const dynamicParams = false;
@@ -32,8 +32,8 @@ export default async function TownPage({ params }: Props) {
   const t = townBySlug((await params).town);
   if (!t) notFound();
   const area = serviceAreas.find((a) => a.suburb === t.suburb);
-  const plan = weeklyPlans.find((p) => p.id === t.suggestedPlan.planId) ?? weeklyPlans[1]!;
-  const bookHref = `${routes.book}?suburb=${encodeURIComponent(t.suburb)}`;
+  const plan = products.find((p) => p.id === t.suggestedPlan.productId) ?? products[1]!;
+  const bookHref = orderHref(plan.id);
   const nearby = t.nearby.map(townBySlug).filter((n) => n !== undefined);
 
   return (
@@ -47,7 +47,7 @@ export default async function TownPage({ params }: Props) {
           provider: { "@type": "LocalBusiness", name: business.name, url: siteUrl },
           areaServed: { "@type": "Place", name: `${t.suburb} VIC ${area?.postcode ?? ""}`.trim() },
           offers: [
-            ...weeklyPlans.map((p) => ({ "@type": "Offer", name: `${p.name} plan`, price: p.price, priceCurrency: "AUD", description: `${p.kg} kg per delivery, including GST` })),
+            ...products.map((p) => ({ "@type": "Offer", name: `${p.name} of red gum firewood`, price: p.price, priceCurrency: "AUD", description: "One-off order, including GST and free delivery" })),
           ],
         }}
       />
@@ -65,8 +65,8 @@ export default async function TownPage({ params }: Props) {
               {t.intro.map((p) => <p key={p}><RichText>{p}</RichText></p>)}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={bookHref} className="btn-primary">Book delivery to {t.suburb}</Link>
-              <Link href="/#plans" className="btn border border-cream/25 text-cream hover:bg-cream/10">See the plans</Link>
+              <Link href={bookHref} className="btn-primary">Order delivery to {t.suburb}</Link>
+              <Link href="/#pricing" className="btn border border-cream/25 text-cream hover:bg-cream/10">See all prices</Link>
             </div>
           </div>
         </header>
@@ -74,23 +74,23 @@ export default async function TownPage({ params }: Props) {
         <section aria-labelledby="prices" className="section-y bg-cream">
           <div className="container-x">
             <h2 id="prices" className="text-3xl font-extrabold tracking-tight sm:text-4xl">What we offer in {t.suburb}</h2>
-            <p className="mt-3 max-w-2xl text-lg text-stone">Red gum plans, priced by weight and delivered weekly, fortnightly or monthly, with the same prices across our whole delivery area. All prices AUD, including GST.</p>
+            <p className="mt-3 max-w-2xl text-lg text-stone">Premium seasoned red gum by the cubic metre, with free delivery to {t.suburb} and the same prices across our whole delivery area. All prices AUD, including GST.</p>
             <div className="mt-10">
               <div className="rounded-2xl bg-charcoal p-7 text-cream sm:p-10">
-                <p className="eyebrow text-gum-light">Popular in {t.suburb}: {plan.name}</p>
+                <p className="eyebrow text-gum-light">A good fit in {t.suburb}: {plan.name}</p>
                 <p className="mt-4 text-5xl font-extrabold tracking-tight tabular-nums">
-                  {formatPrice(plan.price)}<span className="text-xl font-semibold text-cream/60"> /delivery</span>
+                  {formatPrice(plan.price)}<span className="text-xl font-semibold text-cream/60"> one-off</span>
                 </p>
-                <p className="mt-1 text-cream/70">{plan.kg} kg of red gum per delivery. {t.suggestedPlan.why}</p>
+                <p className="mt-1 text-cream/70">{plan.m3} m³ of red gum, delivered free. {t.suggestedPlan.why}</p>
                 <ul className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-                  {weeklyPlans.map((p) => (
-                    <li key={p.id} className="flex justify-between border-b border-cream/12 py-2 tabular-nums">
-                      <span>{p.name} <span className="text-cream/55">{p.kg} kg</span></span>
-                      <span className="font-semibold">{formatPrice(p.price)}/delivery</span>
+                  {products.map((p) => (
+                    <li key={p.id} className="flex flex-wrap justify-between gap-x-4 border-b border-cream/12 py-2 tabular-nums">
+                      <span>{p.name}</span>
+                      <span><span className="font-semibold">{formatPrice(p.price)}</span> <span className="text-cream/55">or {formatPrice(p.subscriptionPrice)}/month</span></span>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 flex items-center gap-2 text-sm text-cream/70"><Check className="size-4 text-gum-light" aria-hidden /> Every plan includes free delivery and Gum Club membership. Cancel anytime.</p>
+                <p className="mt-5 flex items-center gap-2 text-sm text-cream/70"><Check className="size-4 text-gum-light" aria-hidden /> Free delivery on every order. Monthly prices are for the five-month winter subscription (April to August 2027).</p>
               </div>
             </div>
           </div>
@@ -114,7 +114,7 @@ export default async function TownPage({ params }: Props) {
                     <li key={b} className="flex gap-2"><Check className="mt-1 size-4 shrink-0 text-gum" aria-hidden />{b}</li>
                   ))}
                 </ul>
-                <p className="mt-4 text-sm text-stone">Free to join, and included with every plan. <Link href={gumClub.joinPath} className="underline underline-offset-2">Join free</Link></p>
+                <p className="mt-4 text-sm text-stone">Free to join. <Link href={gumClub.joinPath} className="underline underline-offset-2">Join free</Link></p>
               </div>
               {nearby.length > 0 && (
                 <div className="mt-8">
@@ -137,7 +137,7 @@ export default async function TownPage({ params }: Props) {
         <section className="bg-charcoal py-16 text-center text-cream">
           <div className="container-x">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Cold house in {t.suburb}? We&rsquo;ve got wood.</h2>
-            <Link href={bookHref} className="btn-primary mt-8">Sign up now</Link>
+            <Link href={bookHref} className="btn-primary mt-8">Order Your Firewood</Link>
           </div>
         </section>
       </article>

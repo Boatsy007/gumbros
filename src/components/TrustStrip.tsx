@@ -1,13 +1,13 @@
-import { CalendarCheck, Flame, MapPin, Wallet } from "lucide-react";
-import { business, formatPrice, lowestPrice, season } from "@/config/business";
+import { CalendarCheck, Flame, MousePointerClick, Truck } from "lucide-react";
 
 export function TrustStrip() {
   const items = [
-    { icon: MapPin, text: `Local to ${business.baseTown}, Gippsland` },
     { icon: Flame, text: "Premium seasoned red gum" },
-    { icon: CalendarCheck, text: `Deliveries start ${season.firstDeliveries}` },
-    { icon: Wallet, text: `From ${formatPrice(lowestPrice)} a delivery. Cancel anytime.` },
+    { icon: Truck, text: "FREE delivery. No hidden fees." },
+    { icon: MousePointerClick, text: "Order online in minutes" },
+    { icon: CalendarCheck, text: "One-off or monthly winter deliveries" },
   ];
+
   return (
     <section aria-label="Why Gippsland Firewood" className="border-b border-charcoal/8 bg-white">
       <ul className="container-x grid grid-cols-2 gap-x-6 gap-y-4 py-6 lg:grid-cols-4">

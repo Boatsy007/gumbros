@@ -16,7 +16,7 @@ export type Competitor = {
   smallestRedGumDelivery: string | null;
   redGumPrice: string | null;
   delivery: string | null;
-  weeklyPlans: string;
+  howYouBuy: string;
   onlineOrdering: string;
   payment: string | null;
   hours: string | null;
@@ -36,7 +36,7 @@ export const competitors: Competitor[] = [
     smallestRedGumDelivery: "\"Little truck\" of red gum (6 loader scoops). Their site says deliveries are a minimum of a quarter truck.",
     redGumPrice: "$2,700 per truck (10.75 m³ bin capacity), or $1,020 per little truck.",
     delivery: "Full truck: included to 75 km from Rosedale, then $3 per extra km. Little truck: $3 per km.",
-    weeklyPlans: "By the truck or little truck. No regular delivery plans listed.",
+    howYouBuy: "By the truck or little truck. No regular delivery plans listed.",
     onlineOrdering: "Yes, online shop with checkout",
     payment: "Cash on delivery, direct deposit, or card over the phone with a 2.2% fee.",
     hours: "\"Off season, appointment only\" at time of checking.",

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Photo } from "./Photo";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Truck } from "lucide-react";
 import { orderHref } from "@/config/site";
-import { season } from "@/config/business";
+import { earlyBird, formatPrice, lowestPrice, season } from "@/config/business";
 
 export function Hero() {
   return (
@@ -29,27 +29,30 @@ export function Hero() {
         <div className="max-w-[38rem] pt-6 pb-14 sm:pt-8 sm:pb-16 lg:py-0">
           <p className="hero-in mb-5 inline-flex items-center gap-2 rounded-full bg-ember-action px-4 py-1.5 text-sm font-bold text-white">
             <span aria-hidden className="size-2 animate-pulse rounded-full bg-white" />
-            {season.name} sign-ups now open
+            {earlyBird.enabled ? `${season.name} early bird: save $50` : `${season.name} orders open`}
           </p>
           <h1 id="hero-heading" className="hero-in text-display font-extrabold text-balance [font-stretch:92%]">
             Don&rsquo;t stay <span className="text-ember">frozen</span> this winter.
           </h1>
           <p className="hero-in-delay mt-5 max-w-[28rem] text-lg leading-relaxed text-white/85 sm:mt-7 sm:text-xl">
-            Premium red gum, delivered weekly, fortnightly or monthly. Sign up now for guaranteed delivery from {season.firstDeliveries}. Cancel anytime.
+            Premium seasoned red gum by the cubic metre. Order once, or get a delivery every month of winter. Ordering online takes a couple of minutes.
           </p>
           <div className="hero-in-delay mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
             <Link href={orderHref()} className="btn-primary min-h-14 px-8 text-base">
-              Sign up now
+              Order Your Firewood
               <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link
-              href="/#plans"
+              href="/#subscriptions"
               className="btn min-h-14 border border-white/35 px-8 text-base text-white hover:border-white hover:bg-white hover:text-charcoal"
             >
-              See the plans
+              Explore Winter Subscriptions
             </Link>
           </div>
-          <p className="hero-in-delay mt-5 text-sm font-semibold text-white/75">Delivery spots are limited. First in, first served.</p>
+          <p className="hero-in-delay mt-6 inline-flex items-center gap-2.5 rounded-xl bg-white/10 px-4 py-2.5 font-bold text-white">
+            <Truck className="size-5 shrink-0 text-ember" aria-hidden />
+            FREE delivery. No hidden fees. 1 m³ from {formatPrice(lowestPrice)}.
+          </p>
         </div>
       </div>
     </section>
