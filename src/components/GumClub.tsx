@@ -37,7 +37,7 @@ export function GumClub() {
             </ul>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link href={gumClub.joinPath} className="btn-primary">
-                Join the Gum Club
+                Join free
               </Link>
               <Link href={routes.giveawayTerms} className="text-sm text-cream/65 transition-colors hover:text-cream">
                 Draw terms

@@ -42,6 +42,7 @@ export function JoinGumClub({ enabled }: { enabled: boolean }) {
       className="rounded-2xl bg-white p-6 sm:p-8"
     >
       <h2 className="text-2xl font-bold tracking-tight">Join {gumClub.name}</h2>
+      <p className="mt-1 text-stone">Free to join. Takes 30 seconds.</p>
       <fieldset disabled={!enabled || pending} className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor={ids.name} className="mb-2 block text-sm font-semibold">Full name</label>
@@ -83,7 +84,7 @@ export function JoinGumClub({ enabled }: { enabled: boolean }) {
 
       {enabled ? (
         <button type="submit" disabled={pending} className="btn-primary mt-6 min-h-14 w-full text-base disabled:opacity-60">
-          {pending ? "Joining…" : `Join ${gumClub.name}`}
+          {pending ? "Joining…" : "Join free"}
         </button>
       ) : (
         <p className="mt-6 rounded-xl bg-sand p-4 text-center font-semibold text-ink">Sign-ups open very soon.</p>

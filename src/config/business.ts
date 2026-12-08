@@ -53,7 +53,8 @@ export const oneOff = {
 /** Gum Club membership. */
 export const gumClub = {
   name: "The Gum Club",
-  /** No public membership price is displayed. Delivery is free for members, weekly and one-off. */
+  /** Free to join. Delivery is free for members, weekly and one-off. */
+  freeToJoin: true,
   deliveryFee: 0,
   benefits: [
     "Members-only deals and discounts, sent to you first.",

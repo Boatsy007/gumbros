@@ -10,8 +10,8 @@ import { routes } from "@/config/site";
 import { bookingEnabled } from "@/lib/booking-config";
 
 export const metadata: Metadata = {
-  title: `Join ${gumClub.name}: Member Deals and Free Firewood Delivery`,
-  description: `Join ${gumClub.name} from ${business.name} for members-only deals, free delivery on red gum firewood across Central Gippsland and entry into our monthly winter draw.`,
+  title: `Join ${gumClub.name} Free: Member Deals and Free Firewood Delivery`,
+  description: `Join ${gumClub.name} free from ${business.name} for members-only deals, free delivery on red gum firewood across Central Gippsland and entry into our monthly winter draw.`,
   alternates: { canonical: gumClub.joinPath },
 };
 
@@ -27,7 +27,7 @@ export default function GumClubPage() {
             <p className="eyebrow mt-10 text-gum-light">{gumClub.name}</p>
             <h1 className="mt-4 text-headline font-extrabold text-balance [font-stretch:92%]">Good wood comes with perks.</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/80">
-              Join {gumClub.name} for members-only deals, free delivery on your red gum and a shot at our monthly winter draw.
+              It&rsquo;s free to join. Members get exclusive deals, free delivery on their firewood and a shot at our monthly winter draw.
             </p>
             <ul className="mt-8 space-y-4">
               {gumClub.benefits.map((b) => (
