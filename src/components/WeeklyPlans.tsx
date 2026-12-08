@@ -4,6 +4,7 @@ import { Crown, Flame, Truck } from "lucide-react";
 import { formatPrice, weeklyPlans } from "@/config/business";
 import { orderHref } from "@/config/site";
 import { GstNote } from "./GstNote";
+import { assetExists } from "@/lib/assets";
 
 const perks = [
   { icon: Crown, title: "Gum Club included", body: "Membership comes with every weekly plan." },
@@ -12,6 +13,8 @@ const perks = [
 ];
 
 export function WeeklyPlans() {
+  const hasPhotos = weeklyPlans.every((p) => assetExists(p.image));
+
   return (
     <section id="plans" aria-labelledby="plans-heading" className="section-y">
       <div className="container-x">
@@ -31,8 +34,9 @@ export function WeeklyPlans() {
               <Link
                 href={orderHref(plan.id)}
                 aria-label={`${plan.name}: ${plan.kgPerWeek} kilograms per week, ${formatPrice(plan.weeklyPrice)} per week. Choose this plan.`}
-                className="group grid h-full grid-cols-[7.5rem_1fr] items-center gap-5 rounded-2xl bg-white p-3 pr-5 transition-shadow duration-300 hover:shadow-[0_20px_50px_-24px_rgba(25,25,25,0.35)] sm:grid-cols-1 sm:items-stretch sm:p-4 sm:pr-4"
+                className={`group grid h-full items-center gap-5 rounded-2xl bg-white p-3 pr-5 ${hasPhotos ? "grid-cols-[7.5rem_1fr]" : "grid-cols-1 px-5 py-5"} transition-shadow duration-300 hover:shadow-[0_20px_50px_-24px_rgba(25,25,25,0.35)] sm:grid-cols-1 sm:items-stretch sm:p-4 sm:pr-4`}
               >
+                {hasPhotos && (
                 <div className="relative aspect-square overflow-hidden rounded-xl bg-sand sm:aspect-[4/3]">
                   <Photo
                     tone="light"
@@ -43,6 +47,7 @@ export function WeeklyPlans() {
                     className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]"
                   />
                 </div>
+                )}
                 <div className="sm:px-2 sm:pt-2 sm:pb-3">
                   <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{plan.name}</h3>
                   <p className="mt-1 text-[0.9375rem] text-stone">

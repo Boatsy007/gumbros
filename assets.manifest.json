@@ -1,14 +1,41 @@
 {
   "$comment": "Every photographic/brand asset the site needs. The build fails while any file is missing, so placeholders can never ship.",
   "assets": {
-    "logo": { "path": "public/images/logo.png", "describe": "Supplied Gumbros Firewood logo (flame above two logs, GUMBROS / FIREWOOD wordmark). Transparent PNG preferred." },
-    "hero": { "path": "public/images/hero.jpg", "describe": "Supplied hero photo: bearded man in the blue princess dress and tiara, beer in hand, leather recliner beside the wood heater. 16:9, 2560px+ wide ideal." },
-    "promo": { "path": "public/images/light-my-fire.jpg", "describe": "Supplied 'Come on baby, light my fire' promotional image (16:9)." },
-    "firewood": { "path": "public/images/firewood-load.jpg", "describe": "Real photo of a delivered load of split red gum firewood (e.g. a loose cubic metre tipped on a driveway or in a trailer). Landscape 3:2." },
-    "planLightHeat": { "path": "public/images/plans/light-heat.jpg", "describe": "Real photo of ~75 kg of split red gum. Same set, lighting, angle and background as the other three plan photos. 4:3." },
-    "planToastyHome": { "path": "public/images/plans/toasty-home.jpg", "describe": "Real photo of ~150 kg of split red gum, matching set. 4:3." },
-    "planFullGum": { "path": "public/images/plans/full-gum.jpg", "describe": "Real photo of ~200 kg of split red gum, matching set. 4:3." },
-    "planAbsoluteUnit": { "path": "public/images/plans/absolute-unit.jpg", "describe": "Real photo of ~300 kg of split red gum, matching set. 4:3." },
-    "gumClub": { "path": "public/images/gum-club.jpg", "describe": "Warm, realistic fireside lifestyle photo for the Gum Club section (e.g. glowing wood heater, stacked red gum, cosy lounge). Portrait 4:5 or landscape 3:2." }
+    "logo": {
+      "path": "public/images/logo.png",
+      "describe": "Supplied Gumbros Firewood logo (flame above two logs, GUMBROS / FIREWOOD wordmark). Transparent PNG preferred."
+    },
+    "hero": {
+      "path": "public/images/hero.jpg",
+      "describe": "Supplied hero photo: bearded man in the blue princess dress and tiara, beer in hand, leather recliner beside the wood heater. 16:9, 2560px+ wide ideal."
+    },
+    "promo": {
+      "path": "public/images/light-my-fire.jpg",
+      "describe": "Supplied 'Come on baby, light my fire' promotional image (16:9)."
+    },
+    "firewood": {
+      "path": "public/images/firewood-load.jpg",
+      "describe": "Real photo of a delivered load of split red gum firewood (e.g. a loose cubic metre tipped on a driveway or in a trailer). Landscape 3:2."
+    },
+    "planLightHeat": {
+      "path": "public/images/plans/light-heat.jpg",
+      "describe": "Real photo of ~75 kg of split red gum. Same set, lighting, angle and background as the other three plan photos. 4:3."
+    },
+    "planToastyHome": {
+      "path": "public/images/plans/toasty-home.jpg",
+      "describe": "Real photo of ~150 kg of split red gum, matching set. 4:3."
+    },
+    "planFullGum": {
+      "path": "public/images/plans/full-gum.jpg",
+      "describe": "Real photo of ~200 kg of split red gum, matching set. 4:3."
+    },
+    "planAbsoluteUnit": {
+      "path": "public/images/plans/absolute-unit.jpg",
+      "describe": "Real photo of ~300 kg of split red gum, matching set. 4:3."
+    },
+    "gumClub": {
+      "path": "public/images/gum-club.jpg",
+      "describe": "Fireside photo for the Gum Club section. Currently a crop of the supplied hero photo (wood heater + stacked red gum); replace with a dedicated higher-resolution photo when available."
+    }
   }
 }

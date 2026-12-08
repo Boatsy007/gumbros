@@ -8,18 +8,18 @@ export function GumClub() {
   return (
     <section id="gum-club" aria-labelledby="gum-club-heading" className="section-y bg-charcoal text-cream">
       <div className="container-x grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="reveal relative aspect-[3/2] overflow-hidden rounded-2xl lg:col-span-6 lg:aspect-[4/5]">
+        <div className="reveal relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-2xl sm:aspect-[3/2] sm:max-w-none lg:col-span-5 lg:aspect-[4/5] lg:max-w-[28rem]">
           <Photo
             tone="dark"
             src="/images/gum-club.jpg"
-            alt="A wood heater glowing with red gum in a warm, cosy lounge room."
+            alt="A wood heater glowing with red gum, firewood stacked beneath it."
             quality={85}
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 448px, 100vw"
             className="object-cover"
           />
         </div>
 
-        <div className="reveal lg:col-span-6">
+        <div className="reveal lg:col-span-7">
           <p className="eyebrow text-gum-light">{gumClub.name}</p>
           <h2 id="gum-club-heading" className="mt-4 text-headline font-extrabold text-balance [font-stretch:92%]">
             Good wood comes with perks.
