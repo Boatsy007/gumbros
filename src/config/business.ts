@@ -80,7 +80,7 @@ export type WeeklyPlan = {
 export const weeklyPlans: readonly WeeklyPlan[] = [
   { id: "light-heat", name: "Light Heat", kgPerWeek: 75, weeklyPrice: 62, tagline: "Cosy nights and weekend fires.", image: "/images/plans/light-heat.jpg" },
   { id: "toasty-home", name: "Toasty Home", kgPerWeek: 150, weeklyPrice: 97, tagline: "The everyday winter warmer.", image: "/images/plans/toasty-home.jpg" },
-  { id: "full-gum", name: "Full Gum", kgPerWeek: 200, weeklyPrice: 127, tagline: "For homes that live by the fire.", image: "/images/plans/full-gum.jpg" },
+  { id: "full-gum", name: "Full Gum", kgPerWeek: 225, weeklyPrice: 127, tagline: "For homes that live by the fire.", image: "/images/plans/full-gum.jpg" },
   { id: "absolute-unit", name: "Absolute Unit", kgPerWeek: 300, weeklyPrice: 187, tagline: "For absolute units. You know who you are.", image: "/images/plans/absolute-unit.jpg" },
 ];
 
