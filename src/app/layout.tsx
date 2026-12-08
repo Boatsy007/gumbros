@@ -11,7 +11,7 @@ const archivo = Archivo({
   axes: ["wdth"],
 });
 
-const title = "Red Gum Firewood Delivery in Gippsland | Gumbros Firewood";
+const title = "Red Gum Firewood Delivery in Gippsland | Gippsland Firewood";
 const description =
   "Premium seasoned red gum firewood delivered across Traralgon, Morwell, Maffra, Heyfield, Cowwarr and surrounds. One-off loads or weekly firewood plans.";
 
@@ -26,12 +26,12 @@ export const metadata: Metadata = {
     locale: "en_AU",
     url: "/",
     siteName: business.name,
-    title: "Don't stay frozen this winter. | Gumbros Firewood",
+    title: "Don't stay frozen this winter. | Gippsland Firewood",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Don't stay frozen this winter. | Gumbros Firewood",
+    title: "Don't stay frozen this winter. | Gippsland Firewood",
     description,
   },
   robots: allowIndexing

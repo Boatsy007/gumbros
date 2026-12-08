@@ -1,3 +1,4 @@
+import { plainText } from "./Prose";
 import { approvedAreas, business, oneOff, weeklyPlans } from "@/config/business";
 import { siteUrl } from "@/config/site";
 import { faqs } from "@/content/faq";
@@ -52,7 +53,7 @@ export function StructuredData() {
       mainEntity: faqs.map((f) => ({
         "@type": "Question",
         name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
+        acceptedAnswer: { "@type": "Answer", text: plainText(f.a) },
       })),
     },
   ];

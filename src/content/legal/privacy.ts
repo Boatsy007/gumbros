@@ -12,7 +12,7 @@ export const privacyPolicy: LegalDoc = {
   title: "Privacy policy",
   updated: "December 2026",
   intro: [
-    `${entity}${business.abn ? ` (ABN ${business.abn})` : ""} ("Gumbros", "we", "us") delivers firewood in Gippsland, Victoria. We respect your privacy and handle personal information in line with the Australian Privacy Principles in the Privacy Act 1988 (Cth).`,
+    `${entity}${business.abn ? ` (ABN ${business.abn})` : ""} ("Gippsland Firewood", "we", "us") delivers firewood in Gippsland, Victoria. We respect your privacy and handle personal information in line with the Australian Privacy Principles in the Privacy Act 1988 (Cth).`,
     "This policy explains what we collect, why we collect it, and what you can do about it.",
   ],
   sections: [

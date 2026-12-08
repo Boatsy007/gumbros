@@ -3,7 +3,7 @@
   "assets": {
     "logo": {
       "path": "public/images/logo.png",
-      "describe": "Supplied Gumbros Firewood logo (flame above two logs, GUMBROS / FIREWOOD wordmark). Transparent PNG preferred.",
+      "describe": "Supplied Gippsland Firewood logo (flame above two logs, GIPPSLAND / FIREWOOD wordmark). Transparent PNG preferred.",
       "required": true
     },
     "hero": {

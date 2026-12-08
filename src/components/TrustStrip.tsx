@@ -9,7 +9,7 @@ export function TrustStrip() {
     { icon: Wallet, text: `Weekly plans from ${formatPrice(lowestWeeklyPrice)}` },
   ];
   return (
-    <section aria-label="Why Gumbros" className="border-b border-charcoal/8 bg-white">
+    <section aria-label="Why Gippsland Firewood" className="border-b border-charcoal/8 bg-white">
       <ul className="container-x grid grid-cols-2 gap-x-6 gap-y-4 py-6 lg:grid-cols-4">
         {items.map(({ icon: Icon, text }) => (
           <li key={text} className="flex items-center gap-3 text-[0.9375rem] font-semibold text-ink">

@@ -2,7 +2,7 @@ import { business, formatPrice, lowestWeeklyPrice, oneOff, approvedAreas, weekly
 import { competitors, type Competitor } from "@/content/competitors";
 
 const np = "Not published";
-const gumbros = {
+const ours = {
   name: business.name,
   base: business.baseTown,
   smallestRedGumDelivery: `1 ${oneOff.unit}`,
@@ -13,7 +13,7 @@ const gumbros = {
   areas: `${approvedAreas.length} Central Gippsland towns`,
 };
 
-type Row = { label: string; key: keyof typeof gumbros & keyof Competitor };
+type Row = { label: string; key: keyof typeof ours & keyof Competitor };
 const rows: Row[] = [
   { label: "Based in", key: "base" },
   { label: "Red gum price", key: "redGumPrice" },
@@ -26,7 +26,7 @@ const rows: Row[] = [
 export function ComparisonTable({ only, compact = false }: { only?: string[]; compact?: boolean }) {
   const list = only ? competitors.filter((c) => only.includes(c.slug)) : competitors;
   const shown = compact ? rows.filter((r) => r.key !== "base") : rows;
-  const cards = [{ ...gumbros, slug: "gumbros", featured: true }, ...list.map((c) => ({ ...c, featured: false }))];
+  const cards = [{ ...ours, slug: "ours", featured: true }, ...list.map((c) => ({ ...c, featured: false }))];
   return (
     <>
     <div className="grid gap-4 md:hidden">
@@ -58,7 +58,7 @@ export function ComparisonTable({ only, compact = false }: { only?: string[]; co
           {shown.map((r, i) => (
             <tr key={r.key} className="border-t border-charcoal/10">
               <th scope="row" className="py-4 pr-4 align-top text-sm font-semibold text-stone">{r.label}</th>
-              <td className={`bg-charcoal px-4 py-4 align-top font-semibold text-cream ${i === shown.length - 1 ? "rounded-b-xl" : ""}`}>{gumbros[r.key]}</td>
+              <td className={`bg-charcoal px-4 py-4 align-top font-semibold text-cream ${i === shown.length - 1 ? "rounded-b-xl" : ""}`}>{ours[r.key]}</td>
               {list.map((c) => (
                 <td key={c.slug} className={`px-4 py-4 align-top ${c[r.key] ? "text-ink" : "text-stone italic"}`}>{c[r.key] ?? np}</td>
               ))}

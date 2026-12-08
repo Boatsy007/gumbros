@@ -5,15 +5,15 @@ import { assetExists } from "@/lib/assets";
 
 const LOGO = "/images/logo.png";
 
-/** The supplied Gumbros logo (public/images/logo.png, ~2:1). Text fallback on previews only. */
+/** The supplied Gippsland Firewood logo (public/images/logo.png, ~1.64:1). Text fallback on previews only. */
 export function Logo({ className = "h-12 w-24", priority = false }: { className?: string; priority?: boolean }) {
   return (
     <Link href="/" aria-label={`${business.name} home`} className={`relative flex shrink-0 items-center ${className}`}>
       {assetExists(LOGO) ? (
-        <Image src={LOGO} alt={business.name} fill priority={priority} sizes="(min-width: 1024px) 128px, 96px" className="object-contain" />
+        <Image src={LOGO} alt={business.name} fill priority={priority} sizes="(min-width: 1024px) 132px, 92px" className="object-contain" />
       ) : (
         <span className="text-[0.95rem] leading-none font-extrabold tracking-tight">
-          GUMBROS<span className="mt-1 block text-[0.6rem] tracking-[0.3em] text-ember">FIREWOOD</span>
+          GIPPSLAND<span className="mt-1 block text-[0.6rem] tracking-[0.3em] text-ember">FIREWOOD</span>
         </span>
       )}
     </Link>

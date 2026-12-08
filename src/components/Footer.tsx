@@ -19,7 +19,7 @@ export function Footer() {
     <footer className="bg-white pb-20 text-[0.9375rem] lg:pb-0">
       <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-12 lg:gap-8">
         <div className="col-span-2 lg:col-span-3">
-          <Logo className="h-16 w-32" />
+          <Logo className="h-20 w-[8.25rem]" />
           <p className="mt-6 max-w-60 leading-relaxed text-stone">{business.product}, from {business.baseTown}, Gippsland.</p>
         </div>
 

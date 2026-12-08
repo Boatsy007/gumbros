@@ -19,7 +19,7 @@ export const allowIndexing =
 export const nav = [
   { label: "Firewood", href: "/#firewood" },
   { label: "Weekly Plans", href: "/#plans" },
-  { label: "Gum Club", href: "/#gum-club" },
+  { label: "Gum Club", href: "/gum-club" },
   { label: "Delivery Areas", href: "/#delivery" },
   { label: "FAQs", href: "/#faq" },
 ] as const;

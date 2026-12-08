@@ -23,7 +23,7 @@ export function Compare() {
           <p className="max-w-2xl text-sm text-stone">
             Rosedale Firewood&rsquo;s details are from their published pages, checked {fmt.format(new Date(checkedOn))}, and may change. Confirm with them before ordering.
           </p>
-          <Link href="/blog/gumbros-vs-rosedale-firewood" className="inline-flex shrink-0 items-center gap-2 font-semibold text-ember-deep">
+          <Link href="/blog/gippsland-firewood-vs-rosedale-firewood" className="inline-flex shrink-0 items-center gap-2 font-semibold text-ember-deep">
             Full comparison and sources <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>

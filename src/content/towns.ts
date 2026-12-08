@@ -25,10 +25,10 @@ export const towns: TownPage[] = [
     suburb: "Cowwarr",
     council: "Wellington Shire",
     metaDescription:
-      "Red gum firewood delivered in Cowwarr, home of Gumbros Firewood. One-off loads at {{oneOffPrice}} per loose cubic metre or weekly plans from {{lowestWeekly}}.",
+      "Red gum firewood delivered in Cowwarr, home of Gippsland Firewood. One-off loads at {{oneOffPrice}} per loose cubic metre or weekly plans from {{lowestWeekly}}.",
     headline: "Firewood delivery in Cowwarr, our home patch.",
     intro: [
-      "Gumbros Firewood is based in Cowwarr, so this is the town we know best. Our neighbours here get the same premium seasoned red gum, the same straightforward pricing and the same easy online booking as everyone else. They just don't have far to wait.",
+      "Gippsland Firewood is based in Cowwarr, so this is the town we know best. Our neighbours here get the same premium seasoned red gum, the same straightforward pricing and the same easy online booking as everyone else. They just don't have far to wait.",
       "Cowwarr sits in the Wellington Shire near the Thomson River, surrounded by farming land, and winter mornings out here can be properly cold. A good wood heater and a steady supply of dry hardwood make all the difference.",
     ],
     local: {
@@ -53,7 +53,7 @@ export const towns: TownPage[] = [
       "Premium red gum firewood delivered to Traralgon (3844). Book online: one-off loads at {{oneOffPrice}} per loose cubic metre, or weekly firewood plans from {{lowestWeekly}}.",
     headline: "Red gum firewood delivered to Traralgon.",
     intro: [
-      "Traralgon is one of Gippsland's biggest regional centres, and its households are busy. Between work, school runs and footy training, nobody wants to spend a Saturday chasing firewood. That's exactly why we built Gumbros: premium red gum, booked online, delivered to your door. No mucking around.",
+      "Traralgon is one of Gippsland's biggest regional centres, and its households are busy. Between work, school runs and footy training, nobody wants to spend a Saturday chasing firewood. That's exactly why we built Gippsland Firewood: premium red gum, booked online, delivered to your door. No mucking around.",
       "We deliver right across Traralgon, from established streets near the centre of town to newer estates on the edges.",
     ],
     local: {
@@ -75,10 +75,10 @@ export const towns: TownPage[] = [
     suburb: "Morwell",
     council: "Latrobe City",
     metaDescription:
-      "Firewood delivery in Morwell (3840). Premium seasoned red gum, one-off loads or weekly plans from {{lowestWeekly}}, booked online with Gumbros Firewood.",
+      "Firewood delivery in Morwell (3840). Premium seasoned red gum, one-off loads or weekly plans from {{lowestWeekly}}, booked online with Gippsland Firewood.",
     headline: "Firewood delivery in Morwell, without the hassle.",
     intro: [
-      "Morwell sits in the heart of the Latrobe Valley between Moe and Traralgon, and when the valley fog settles in over winter, a wood heater earns its keep. Gumbros delivers premium seasoned red gum to Morwell homes, with every price published up front.",
+      "Morwell sits in the heart of the Latrobe Valley between Moe and Traralgon, and when the valley fog settles in over winter, a wood heater earns its keep. Gippsland Firewood delivers premium seasoned red gum to Morwell homes, with every price published up front.",
       "Book a single load when you need it, or set up a weekly plan and stop worrying about running low halfway through July.",
     ],
     local: {
@@ -100,7 +100,7 @@ export const towns: TownPage[] = [
     suburb: "Glengarry",
     council: "Latrobe City",
     metaDescription:
-      "Red gum firewood delivered to Glengarry (3854). One-off loads or weekly plans from {{lowestWeekly}} with scheduled delivery. Book online with Gumbros Firewood.",
+      "Red gum firewood delivered to Glengarry (3854). One-off loads or weekly plans from {{lowestWeekly}} with scheduled delivery. Book online with Gippsland Firewood.",
     headline: "Red gum firewood for Glengarry homes.",
     intro: [
       "Glengarry is a small Latrobe City township a short drive from Traralgon, with a mix of town blocks and rural properties around it. It's also close to our base in Cowwarr, so it's well and truly on our regular delivery runs.",
@@ -124,11 +124,11 @@ export const towns: TownPage[] = [
     suburb: "Toongabbie",
     council: "Latrobe City",
     metaDescription:
-      "Firewood delivery in Toongabbie (3856). Premium seasoned red gum from nearby Cowwarr, one-off or weekly from {{lowestWeekly}}. Book online with Gumbros.",
+      "Firewood delivery in Toongabbie (3856). Premium seasoned red gum from nearby Cowwarr, one-off or weekly from {{lowestWeekly}}. Book online with Gippsland Firewood.",
     headline: "Firewood delivery in Toongabbie, from just up the road.",
     intro: [
       "Toongabbie is a rural township on the eastern side of Latrobe City and one of our nearest neighbours to Cowwarr. If you live here, your red gum doesn't have far to travel.",
-      "Gumbros delivers premium seasoned red gum firewood to Toongabbie homes and properties, booked online in a couple of minutes.",
+      "Gippsland Firewood delivers premium seasoned red gum firewood to Toongabbie homes and properties, booked online in a couple of minutes.",
     ],
     local: {
       heading: "Country delivery, done properly",
@@ -148,11 +148,11 @@ export const towns: TownPage[] = [
     suburb: "Tyers",
     council: "Latrobe City",
     metaDescription:
-      "Red gum firewood delivered to Tyers (3844). One-off loads or weekly firewood plans from {{lowestWeekly}}. Book online with Gumbros Firewood.",
+      "Red gum firewood delivered to Tyers (3844). One-off loads or weekly firewood plans from {{lowestWeekly}}. Book online with Gippsland Firewood.",
     headline: "Red gum firewood delivered to Tyers.",
     intro: [
       "Tyers sits just north of Traralgon, close to the Tyers River and the bush around Moondarra. Plenty of homes here are on larger, leafy blocks, and plenty of them rely on a wood heater when winter sets in.",
-      "Gumbros delivers premium seasoned red gum to Tyers, with clear prices and online booking.",
+      "Gippsland Firewood delivers premium seasoned red gum to Tyers, with clear prices and online booking.",
     ],
     local: {
       heading: "Plenty of room? Stock up",
@@ -176,7 +176,7 @@ export const towns: TownPage[] = [
     headline: "Firewood delivery in Heyfield.",
     intro: [
       "Heyfield is a timber town with a long history in the trade, and it's the gateway to Lake Glenmaggie and the high country. People here know good wood when they see it.",
-      "Gumbros delivers premium seasoned red gum to Heyfield homes, with every price published and booking done online.",
+      "Gippsland Firewood delivers premium seasoned red gum to Heyfield homes, with every price published and booking done online.",
     ],
     local: {
       heading: "Cold mornings, sorted",
@@ -196,11 +196,11 @@ export const towns: TownPage[] = [
     suburb: "Tinamba",
     council: "Wellington Shire",
     metaDescription:
-      "Red gum firewood delivered to Tinamba (3859). One-off loads or weekly plans from {{lowestWeekly}} with Gum Club included. Book online with Gumbros.",
+      "Red gum firewood delivered to Tinamba (3859). One-off loads or weekly plans from {{lowestWeekly}} with Gum Club included. Book online with Gippsland Firewood.",
     headline: "Red gum firewood delivered to Tinamba.",
     intro: [
       "Tinamba is a small farming township in the Wellington Shire near Maffra and Heyfield, surrounded by some of the region's dairy country. Small town, big winters.",
-      "Gumbros delivers premium seasoned red gum to Tinamba homes and farms, booked online with no phone tag required.",
+      "Gippsland Firewood delivers premium seasoned red gum to Tinamba homes and farms, booked online with no phone tag required.",
     ],
     local: {
       heading: "Farm-friendly delivery",
@@ -220,10 +220,10 @@ export const towns: TownPage[] = [
     suburb: "Maffra",
     council: "Wellington Shire",
     metaDescription:
-      "Firewood delivery in Maffra (3860). Premium seasoned red gum, one-off loads or weekly plans from {{lowestWeekly}}, booked online with Gumbros Firewood.",
+      "Firewood delivery in Maffra (3860). Premium seasoned red gum, one-off loads or weekly plans from {{lowestWeekly}}, booked online with Gippsland Firewood.",
     headline: "Firewood delivery in Maffra.",
     intro: [
-      "Maffra is the heart of the Macalister Irrigation District and one of Gippsland's great dairy towns. From homes in town to farms on the outskirts, Gumbros delivers premium seasoned red gum across Maffra.",
+      "Maffra is the heart of the Macalister Irrigation District and one of Gippsland's great dairy towns. From homes in town to farms on the outskirts, Gippsland Firewood delivers premium seasoned red gum across Maffra.",
       "Choose a single load whenever you need it, or set up a weekly plan and let us take care of the rest.",
     ],
     local: {

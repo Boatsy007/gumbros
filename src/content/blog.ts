@@ -56,7 +56,7 @@ const guides: Article[] = [
         ],
       },
       {
-        heading: "How Gumbros sells firewood",
+        heading: "How we sell firewood",
         body: [
           "Our one-off red gum is priced at {{oneOffPrice}} per loose cubic metre, in Australian dollars and including GST. We say \"loose\" because that's how it's measured, and we'd rather be upfront than have you guess.",
           "Our [weekly plans](/#plans) work differently: they're sold by weight (from {{lightKg}} kg to {{maxKg}} kg a week), with scheduled delivery and Gum Club membership included in the weekly price.",
@@ -159,7 +159,7 @@ const guides: Article[] = [
     published: "2026-12-08",
     readMinutes: 4,
     intro: [
-      "At Gumbros you can buy red gum two ways: a one-off load whenever you need it, or a weekly plan that delivers on a regular schedule. Both get you the same premium seasoned red gum. The right choice depends on your space, your budget and how much you like thinking about firewood.",
+      "At Gippsland Firewood you can buy red gum two ways: a one-off load whenever you need it, or a weekly plan that delivers on a regular schedule. Both get you the same premium seasoned red gum. The right choice depends on your space, your budget and how much you like thinking about firewood.",
     ],
     sections: [
       {

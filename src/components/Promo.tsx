@@ -2,7 +2,7 @@ import { Photo } from "./Photo";
 
 export function Promo() {
   return (
-    <section aria-label="Gumbros campaign" className="bg-charcoal">
+    <section aria-label="Gippsland Firewood campaign" className="bg-charcoal">
       <figure className="reveal">
         <div className="relative mx-auto aspect-[1672/941] w-full max-w-[120rem]">
           <Photo

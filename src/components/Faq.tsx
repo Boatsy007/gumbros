@@ -1,3 +1,4 @@
+import { RichText } from "./Prose";
 import { Plus } from "lucide-react";
 import { faqs } from "@/content/faq";
 import { SectionHeading } from "./SectionHeading";
@@ -16,7 +17,7 @@ export function Faq() {
                 {f.q}
                 <Plus className="faq-icon size-5 shrink-0 text-charcoal transition-transform duration-300" aria-hidden />
               </summary>
-              <p className="max-w-2xl pb-8 text-[1.0625rem] leading-relaxed text-stone">{f.a}</p>
+              <p className="max-w-2xl pb-8 text-[1.0625rem] leading-relaxed text-stone"><RichText>{f.a}</RichText></p>
             </details>
           ))}
         </div>

@@ -1,5 +1,5 @@
 /**
- * Gumbros central configuration.
+ * Gippsland Firewood central configuration.
  *
  * Every business fact, price and availability flag on the site comes from here.
  * Change values here only — never hardcode prices or coverage in components.
@@ -8,8 +8,8 @@
  */
 
 export const business = {
-  name: "Gumbros Firewood",
-  shortName: "Gumbros",
+  name: "Gippsland Firewood",
+  shortName: "Gippsland Firewood",
   tagline: "Premium red gum firewood. Delivered to your door. No mucking around.",
   region: "Gippsland",
   baseTown: "Cowwarr",
@@ -29,7 +29,7 @@ export const business = {
   email: null as string | null,
   /** ABN — set once confirmed. Hidden while null. */
   abn: null as string | null,
-  /** Registered legal entity that trades as Gumbros Firewood (e.g. "Smith Holdings Pty Ltd"). */
+  /** Registered legal entity that trades as Gippsland Firewood (e.g. "Smith Holdings Pty Ltd"). */
   legalName: null as string | null,
   /** Postal address for privacy requests and draw correspondence. */
   postalAddress: null as string | null,
@@ -56,10 +56,13 @@ export const gumClub = {
   /** No public membership price is displayed. Delivery is free for members, weekly and one-off. */
   deliveryFee: 0,
   benefits: [
+    "Members-only deals and discounts, sent to you first.",
     "Free delivery on weekly plans and one-off loads, within eligible service areas.",
     "Entry into our monthly draw, every month of winter, subject to the promotional terms.",
   ],
   includedInWeeklyPlans: true,
+  /** Anyone can also join on its own at /gum-club. */
+  joinPath: "/gum-club",
 } as const;
 
 export type WeeklyPlan = {

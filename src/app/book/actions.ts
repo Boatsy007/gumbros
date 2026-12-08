@@ -2,45 +2,19 @@
 
 import { formatPrice } from "@/config/business";
 import { bookingEmail, bookingEnabled } from "@/lib/booking-config";
-import { headers } from "next/headers";
 import { findBookableSuburb } from "@/lib/coverage";
+import { clean, emailTable, looksLikeBot, rateLimited, validEmail, validPhone } from "@/lib/form-utils";
 import { quote, type BookingChoice } from "@/lib/pricing";
 
 export type BookingResult = { ok: true; reference: string } | { ok: false; error: string };
 
-const clean = (v: FormDataEntryValue | null, max = 200) =>
-  typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) : "";
-
-const escapeHtml = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
-// Best-effort per-instance rate limit. Add Vercel BotID / Turnstile for stronger protection at scale.
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
-const hits = new Map<string, number[]>();
-
-function rateLimited(key: string) {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(key, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > MAX_PER_WINDOW;
-}
-
-const newReference = () => `GB-${crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase()}`;
+const newReference = () => `GF-${crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase()}`;
 
 export async function submitBooking(formData: FormData): Promise<BookingResult> {
   if (!bookingEnabled) return { ok: false, error: "Online booking isn't open yet." };
 
-  // Honeypot and minimum fill time: real people never fill the hidden field or submit within 3 seconds.
-  const startedAt = Number(clean(formData.get("t")));
-  if (clean(formData.get("company")) || !startedAt || Date.now() - startedAt < 3000) {
-    return { ok: true, reference: newReference() };
-  }
-
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (rateLimited(ip)) return { ok: false, error: "Too many booking requests. Please try again a bit later." };
+  if (looksLikeBot(formData)) return { ok: true, reference: newReference() };
+  if (await rateLimited("booking")) return { ok: false, error: "Too many booking requests. Please try again a bit later." };
 
   const kind = clean(formData.get("kind"));
   const choice: BookingChoice | null =
@@ -63,11 +37,8 @@ export async function submitBooking(formData: FormData): Promise<BookingResult> 
 
   if (!street) return { ok: false, error: "Please enter your street address." };
   if (!name) return { ok: false, error: "Please enter your name." };
-  const digits = phone.replace(/\D/g, "");
-  if (!/^[+\d\s()-]+$/.test(phone) || digits.length < 8 || digits.length > 12) {
-    return { ok: false, error: "Please enter a valid phone number." };
-  }
-  if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
+  if (!validPhone(phone)) return { ok: false, error: "Please enter a valid phone number." };
+  if (!validEmail(email)) {
     return { ok: false, error: "Please enter a valid email address." };
   }
 
@@ -95,8 +66,7 @@ export async function submitBooking(formData: FormData): Promise<BookingResult> 
         to: [bookingEmail.to],
         reply_to: email,
         subject: `New booking request ${reference}: ${q.title}`,
-        text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
-        html: `<table>${rows.map(([k, v]) => `<tr><td><b>${escapeHtml(k)}</b></td><td>${escapeHtml(v)}</td></tr>`).join("")}</table>`,
+        ...emailTable(rows),
       }),
       cache: "no-store",
     });

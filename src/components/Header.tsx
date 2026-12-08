@@ -8,7 +8,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-charcoal/[0.06] bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
-        <Logo priority className="h-12 w-24 lg:h-16 lg:w-32" />
+        <Logo priority className="h-14 w-[5.75rem] lg:h-16 lg:w-[6.6rem]" />
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-8 text-[0.9375rem] font-medium text-ink">

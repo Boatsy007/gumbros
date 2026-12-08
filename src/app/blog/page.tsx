@@ -8,7 +8,7 @@ import { towns } from "@/content/towns";
 
 export const metadata: Metadata = {
   title: "Firewood Guides and Advice",
-  description: "Straight-talking firewood guides from Gumbros: loose cubic metres explained, how much wood you need, storage tips and weekly plans vs one-off loads.",
+  description: "Straight-talking firewood guides from Gippsland Firewood: loose cubic metres explained, how much wood you need, storage tips and weekly plans vs one-off loads.",
   alternates: { canonical: "/blog" },
 };
 
