@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Photo } from "./Photo";
 import { ArrowRight } from "lucide-react";
 import { formatPrice, lowestWeeklyPrice, oneOff } from "@/config/business";
 import { orderHref } from "@/config/site";
@@ -35,10 +35,10 @@ export function FirewoodOptions() {
     <section id="firewood" aria-labelledby="firewood-heading" className="section-y bg-white">
       <div className="container-x grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="reveal relative aspect-[3/2] overflow-hidden rounded-2xl bg-sand lg:col-span-6 lg:aspect-[4/5]">
-          <Image
+          <Photo
+            tone="light"
             src="/images/firewood-load.jpg"
             alt="A freshly delivered load of split, seasoned red gum firewood."
-            fill
             quality={85}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"

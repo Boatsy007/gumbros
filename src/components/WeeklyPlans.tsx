@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Photo } from "./Photo";
 import { Crown, Flame, Truck } from "lucide-react";
 import { formatPrice, weeklyPlans } from "@/config/business";
 import { orderHref } from "@/config/site";
@@ -34,10 +34,10 @@ export function WeeklyPlans() {
                 className="group grid h-full grid-cols-[7.5rem_1fr] items-center gap-5 rounded-2xl bg-white p-3 pr-5 transition-shadow duration-300 hover:shadow-[0_20px_50px_-24px_rgba(25,25,25,0.35)] sm:grid-cols-1 sm:items-stretch sm:p-4 sm:pr-4"
               >
                 <div className="relative aspect-square overflow-hidden rounded-xl bg-sand sm:aspect-[4/3]">
-                  <Image
+                  <Photo
+                    tone="light"
                     src={plan.image}
                     alt={`About ${plan.kgPerWeek} kg of split red gum firewood`}
-                    fill
                     quality={85}
                     sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 120px"
                     className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]"

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Photo } from "./Photo";
 import { ArrowRight } from "lucide-react";
 import { orderHref } from "@/config/site";
 
@@ -10,10 +10,10 @@ export function Hero() {
       className="relative bg-charcoal text-white lg:h-[min(calc(100svh-5rem),52rem)] lg:min-h-[36rem]"
     >
       <div className="relative aspect-[16/11] w-full overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
-        <Image
+        <Photo
+          tone="dark"
           src="/images/hero.jpg"
           alt="A big bearded bloke in a sparkly blue princess dress and tiara laughs in a leather recliner, beer in hand, beside a roaring wood heater."
-          fill
           priority
           quality={90}
           sizes="100vw"

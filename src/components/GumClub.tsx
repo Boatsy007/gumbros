@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Photo } from "./Photo";
 import { Check } from "lucide-react";
 import { gumClub } from "@/config/business";
 import { orderHref, routes } from "@/config/site";
@@ -9,10 +9,10 @@ export function GumClub() {
     <section id="gum-club" aria-labelledby="gum-club-heading" className="section-y bg-charcoal text-cream">
       <div className="container-x grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="reveal relative aspect-[3/2] overflow-hidden rounded-2xl lg:col-span-6 lg:aspect-[4/5]">
-          <Image
+          <Photo
+            tone="dark"
             src="/images/gum-club.jpg"
             alt="A wood heater glowing with red gum in a warm, cosy lounge room."
-            fill
             quality={85}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"

@@ -1,14 +1,14 @@
-import Image from "next/image";
+import { Photo } from "./Photo";
 
 export function Promo() {
   return (
     <section aria-label="Gumbros campaign" className="bg-charcoal">
       <figure className="reveal">
         <div className="relative mx-auto aspect-[1672/941] w-full max-w-[120rem]">
-          <Image
+          <Photo
+            tone="dark"
             src="/images/light-my-fire.jpg"
             alt="Come on baby, light my fire: the same bearded bloke, wearing a nappy and a tiara, grins over his shoulder while lighting a wood heater."
-            fill
             quality={85}
             sizes="(min-width: 1920px) 1920px, 100vw"
             className="object-cover"
