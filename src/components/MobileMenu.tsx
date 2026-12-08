@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { nav, routes } from "@/config/site";
 
 export function MobileMenu() {
@@ -10,6 +12,14 @@ export function MobileMenu() {
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- portal target exists only after mount
+  useEffect(() => setMounted(true), []);
+  // Close whenever the route changes (including hash links on the same page).
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- sync menu with navigation
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -45,11 +55,12 @@ export function MobileMenu() {
         {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
       </button>
 
+      {mounted && createPortal(
       <div
         id={panelId}
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 top-[4.5rem] bottom-0 z-[60] overflow-y-auto bg-white"
+        className="fixed inset-x-0 top-[4.5rem] bottom-0 z-[60] overflow-y-auto bg-white lg:hidden"
       >
         <nav aria-label="Mobile" className="container-x pt-6 pb-12">
           <ul className="divide-y divide-charcoal/10 border-y border-charcoal/10">
@@ -66,7 +77,9 @@ export function MobileMenu() {
             ))}
           </ul>
         </nav>
-      </div>
+      </div>,
+      document.body,
+      )}
     </div>
   );
 }

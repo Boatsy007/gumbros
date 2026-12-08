@@ -48,7 +48,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AU" className={archivo.variable}>
+    <html lang="en-AU" className={archivo.variable} data-scroll-behavior="smooth">
       <body>
         <a
           href="#main"
