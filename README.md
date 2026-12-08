@@ -25,7 +25,7 @@ npm run build
 
 ## Supplied brand assets — ACTION REQUIRED
 
-The build is **blocked until every required image exists** (`npm run check:assets`; full list with briefs in `assets.manifest.json`). No placeholders are shipped. Add these files:
+Vercel **production** builds fail if a `required` asset in `assets.manifest.json` is missing (logo, hero, campaign, Gum Club). The firewood product photos are optional for now: their sections render without an image until supplied. Check with `npm run check:assets`.
 
 | File | Asset |
 |---|---|
